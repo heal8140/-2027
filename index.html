@@ -226,7 +226,36 @@ a{text-decoration:none;color:inherit}
 .volume-label{display:flex;align-items:center;gap:12px;color:#e6d1a4;font-size:12px}
 .volume-label input{accent-color:#e3bd73;width:130px}
 .music-state{font-size:12px;color:#d6bd84}
-@media(max-width:740px){.music-inner{flex-direction:column;align-items:stretch;text-align:center}.fortune-stage{padding:32px 14px}.fortune-actions{flex-direction:column}.fortune-button,.fortune-secondary{width:min(300px,100%)}.greeting-text{font-size:14px!important}.hero-title .sub{font-size:clamp(20px,5vw,31px)!important}.fortune-slip{width:min(340px,100%)}}
+
+/* Omikuji redesign v11 */
+.fortune-section{background:radial-gradient(circle at 50% 0%,rgba(255,221,149,.58),transparent 36%),linear-gradient(180deg,#fff8ef 0%,#fff1dc 52%,#fff8ef 100%);border-top:1px solid #e8c684;border-bottom:1px solid #ecd6aa;text-align:center}
+.fortune-wrap{max-width:980px}
+.fortune-intro{font-size:17px;line-height:2.15;color:#7b5645;max-width:700px;margin:18px auto 32px}
+.fortune-stage{max-width:760px;margin:38px auto 0;padding:54px 36px 36px;background:linear-gradient(180deg,#fffdfa 0%,#fff6e8 100%);border:2px solid #e7c688;border-radius:32px;box-shadow:0 24px 52px rgba(164,95,43,.14);position:relative;overflow:hidden}
+.fortune-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 16%,rgba(255,220,130,.23),transparent 18%),radial-gradient(circle at 86% 16%,rgba(192,46,57,.08),transparent 16%),linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 38%)}
+.fortune-stage:after{content:"開運みくじ";position:absolute;top:18px;left:22px;font-size:11px;font-weight:900;letter-spacing:.24em;color:#b88731;background:#fff3da;border:1px solid #e7c688;border-radius:999px;padding:8px 14px;box-shadow:0 8px 16px rgba(170,118,45,.10)}
+.fortune-before,.fortune-after{position:relative;z-index:1}
+.fortune-draw-visual{margin:0 auto 28px;width:164px;height:228px;background:linear-gradient(145deg,#c48f36 0%,#f6dfa1 24%,#d2a24d 62%,#9d6d27 100%);border:4px solid #8f652f;border-radius:26px 26px 14px 14px;box-shadow:0 20px 36px rgba(140,84,33,.24);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4b1b18;gap:9px;position:relative;overflow:visible}
+.fortune-draw-visual:before{content:"";position:absolute;inset:10px;border:1px solid rgba(103,53,21,.42);border-radius:18px 18px 8px 8px}
+.fortune-draw-visual:after{content:"";position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:70px;height:34px;border-radius:16px 16px 8px 8px;background:linear-gradient(180deg,#fff8e9 0%,#f7e2a3 100%);border:2px solid rgba(152,108,34,.55);box-shadow:0 10px 18px rgba(140,84,33,.10)}
+.fortune-mark{font-family:'Noto Serif JP',serif;font-size:84px;font-weight:900;line-height:1.06}
+.fortune-draw-caption{font-family:'Noto Serif JP',serif;letter-spacing:.22em;font-size:13px;font-weight:900}
+.fortune-button{background:linear-gradient(145deg,#fbe7b5,#dcaa4f);border:1px solid #e3b868;border-radius:999px;color:#4a201f;font-weight:900;font-size:17px;letter-spacing:.08em;padding:17px 34px;box-shadow:0 12px 26px rgba(164,95,43,.16)}
+.fortune-secondary{border:1px solid #dfba78;color:#8e4634;background:#fff8eb;font-weight:800;border-radius:999px;padding:14px 22px;font-size:13px}
+.fortune-hint{font-size:13px;color:#96715a;line-height:1.9;margin:18px auto 0;min-height:1.5em}
+.fortune-result-label{color:#b07b2d;letter-spacing:.24em;font-size:12px;font-weight:800}
+.fortune-slip{margin:24px auto;width:min(430px,100%);background:#fffaf1;padding:14px;border:2px solid #dfb975;box-shadow:0 16px 28px rgba(164,95,43,.15);border-radius:6px;position:relative}
+.fortune-slip:before,.fortune-slip:after{content:"";position:absolute;top:16px;bottom:16px;width:8px;background:linear-gradient(180deg,#e9cb8b,#d6ad63)}
+.fortune-slip:before{left:-4px}.fortune-slip:after{right:-4px}
+.fortune-slip-inner{border:2px solid #be8d43;min-height:340px;display:flex;align-items:center;flex-direction:column;justify-content:center;padding:26px 22px;background:radial-gradient(circle at 50% 35%,#fffefa,#f8efdd)}
+.fortune-mini{font-size:11px;letter-spacing:.24em;color:#a17336}
+.fortune-rank{font:900 clamp(50px,11vw,76px)/1.22 'Noto Serif JP',serif;color:#a0212c;letter-spacing:.12em;margin:14px 0 12px}
+.fortune-message{font:700 18px/2 'Noto Serif JP',serif;margin:0!important;color:#432c21!important}
+.fortune-ornament{color:#b58b45;margin:18px 0 13px}
+.fortune-advice{font-size:13px!important;line-height:2.05!important;color:#62483e!important;margin:0!important}
+.fortune-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.fortune-disclaimer{font-size:12px;color:#96715a;line-height:2;margin:24px 0 0}
+@media(max-width:740px){.music-inner{flex-direction:column;align-items:stretch;text-align:center}.fortune-stage{padding:56px 16px 30px;border-radius:24px}.fortune-stage:after{left:50%;transform:translateX(-50%)}.fortune-actions{flex-direction:column}.fortune-button,.fortune-secondary{width:min(300px,100%)}.greeting-text{font-size:14px!important}.hero-title .sub{font-size:clamp(20px,5vw,31px)!important}.fortune-slip{width:min(340px,100%)}}
 
 /* 2027 新春・明るい和紙と朱赤の配色 */
 :root{--red-dark:#9f202b;--red:#bf2936;--red-bright:#e04b4e;--gold:#bb8326;--gold-light:#f5d992;--gold-deep:#926115;--cream:#fffbf3;--paper:#fffef9;--ink:#572b2a;--muted:#76564a;--line:rgba(162,79,52,.22)}
@@ -477,7 +506,7 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
   const no=document.getElementById('newyear-sound-no');
   const toggle=document.getElementById('newyear-audio-toggle');
   if(!video||!prompt||!yes||!no||!toggle)return;
-  const START_AT=3;
+  const START_AT=5;
   let active=false;
   video.pause();
   function seekStart(){
