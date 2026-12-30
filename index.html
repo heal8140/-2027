@@ -465,6 +465,18 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 
 })();
 </script>
+<div id="newyear-sound-prompt" class="newyear-sound-overlay" role="dialog" aria-modal="true" aria-labelledby="newyear-sound-title" aria-describedby="newyear-sound-desc">
+  <div class="newyear-sound-dialog">
+    <div class="newyear-sound-mark" aria-hidden="true">♬</div>
+    <p class="newyear-sound-kicker">WELCOME TO 2027</p>
+    <h2 id="newyear-sound-title">お正月の音楽を<br>再生しますか？</h2>
+    <p id="newyear-sound-desc">新春の音楽とともに、<br>healからの新年のご挨拶をお楽しみください。</p>
+    <div class="newyear-sound-choices">
+      <button id="newyear-sound-yes" type="button">♪ 音楽を再生する</button>
+      <button id="newyear-sound-no" type="button">音楽なしで見る</button>
+    </div>
+  </div>
+</div>
 <script>
 (function(){
   const video=document.getElementById('newyear-video');
@@ -522,18 +534,5 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
   reflect();
 })();
 </script>
-
-<div id="newyear-sound-prompt" class="newyear-sound-overlay" role="dialog" aria-modal="true" aria-labelledby="newyear-sound-title" aria-describedby="newyear-sound-desc">
-  <div class="newyear-sound-dialog">
-    <div class="newyear-sound-mark" aria-hidden="true">♬</div>
-    <p class="newyear-sound-kicker">WELCOME TO 2027</p>
-    <h2 id="newyear-sound-title">お正月の音楽を<br>再生しますか？</h2>
-    <p id="newyear-sound-desc">新春の音楽とともに、<br>healからの新年のご挨拶をお楽しみください。</p>
-    <div class="newyear-sound-choices">
-      <button id="newyear-sound-yes" type="button">♪ 音楽を再生する</button>
-      <button id="newyear-sound-no" type="button">音楽なしで見る</button>
-    </div>
-  </div>
-</div>
 </body>
 </html>
