@@ -255,6 +255,13 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 .cta-section h2{color:#fff8ea}.cta-section p{color:#ffe9cf}.cta-section .btn.secondary{color:#fff8e8;border-color:#ffe0a0;background:rgba(255,255,255,.10)}
 .footer{background:#9c2432;color:#fff5df;border-top:2px solid #e9bb75}
 @media(max-width:720px){.top-kakizome-wrap{max-width:none}}
+
+/* YouTube BGM */
+.youtube-music{width:min(100%,480px);flex:1 1 340px;aspect-ratio:16/9;border:3px solid #ecc78d;border-radius:14px;overflow:hidden;box-shadow:0 14px 28px rgba(130,65,48,.13);background:#fff6e6}
+.youtube-music iframe{display:block;width:100%;height:100%;border:0}
+.music-section .music-inner{align-items:center}
+.music-section .music-description a{color:#a92838;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:740px){.youtube-music{width:100%;flex:auto}}
 </style>
 <meta content="水素サロン healより新年のご挨拶。お正月の和風BGMと、結果を共有できる新春おみくじをお楽しみください。" name="description"/></head>
 <body>
@@ -329,7 +336,20 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 </div>
 </section>
 <section class="section music-section" id="music">
-<div class="wrap music-inner"><div><p class="section-label">NEW YEAR SOUNDS</p><h2 class="section-title">お正月の <strong class="gold-text">調べ</strong></h2><p class="music-description">琴の音と澄んだ鈴が響く、オリジナルのお正月BGMを。<br/>音を流す場合は再生ボタンを押してください。</p></div><div class="music-controls"><button aria-pressed="false" class="music-toggle" id="music-toggle" type="button">♪ BGMを再生</button><label class="volume-label" for="music-volume">音量 <input aria-label="BGMの音量" id="music-volume" max="100" min="0" type="range" value="28"/></label><span aria-live="polite" class="music-state" id="music-state">停止中</span></div></div>
+  <div class="wrap music-inner">
+    <div>
+      <p class="section-label">NEW YEAR SOUNDS</p>
+      <h2 class="section-title">お正月の <strong class="gold-text">調べ</strong></h2>
+      <p class="music-description">お正月の音楽とともに、新年のひとときをお楽しみください。<br>下のYouTubeプレーヤーから再生できます。</p>
+      <p class="music-description"><a href="https://www.youtube.com/watch?v=5llHeR2TpYI" target="_blank" rel="noopener noreferrer">YouTubeで直接開く</a></p>
+    </div>
+    <div class="youtube-music">
+      <iframe src="https://www.youtube.com/embed/5llHeR2TpYI?playsinline=1&amp;rel=0"
+       title="お正月BGM（YouTube）" loading="lazy"
+       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+       referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
 </section>
 <section class="cta-section" id="contact">
 <h2>2027年も、<br/>どうぞよろしくお願いいたします。</h2>
@@ -422,70 +442,7 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
   const linked = fortunes.find(f => f.id===fromLink);
   if (linked) renderFortune(linked);
 
-  // 2027年用に作曲したオリジナルの新春BGM。既存楽曲の再現ではありません。
-  // 琴のはじく音、澄んだ鈴、控えめな低音をWeb Audio APIで合成します。
-  const audioButton=document.getElementById('music-toggle');
-  const volumeInput=document.getElementById('music-volume');
-  const musicState=document.getElementById('music-state');
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  let ctx=null, master=null, playing=false, loopTimer=null, nextBeat=0, notePos=0;
-  // 「ド・レ・ミ・ソ・ラ」基調の華やかな、オリジナルの新春フレーズ。
-  // 値は半音数（C5 = 72）、長さは拍数。適度に間を空けてゆったり流す。
-  const melody=[
-    [72,1],[76,.5],[79,.5],[81,1.5],[79,.5],[76,1],[74,1],[72,2],
-    [79,1],[81,.5],[84,.5],[81,1],[79,1],[76,1],[74,1],[72,2],
-    [76,1],[79,.5],[81,.5],[84,1.5],[81,.5],[79,1],[76,1],[74,2],
-    [72,.5],[74,.5],[76,1],[79,1],[76,1],[74,1],[72,3]
-  ];
-  const beatSeconds=.46;
-  function voice(note,at,seconds,kind='koto',strength=1){
-    if(!ctx || !master) return;
-    const hz=440*Math.pow(2,(note-69)/12);
-    const envelope=ctx.createGain();
-    envelope.gain.setValueAtTime(.0001,at);
-    if(kind==='bell'){
-      envelope.gain.exponentialRampToValueAtTime(.055*strength,at+.012);
-      envelope.gain.exponentialRampToValueAtTime(.0001,at+Math.min(2.8,seconds+1.2));
-    }else{
-      envelope.gain.exponentialRampToValueAtTime(.115*strength,at+.014);
-      envelope.gain.exponentialRampToValueAtTime(.045*strength,at+.12);
-      envelope.gain.exponentialRampToValueAtTime(.0001,at+Math.max(.3,seconds*.94));
-    }
-    const filter=ctx.createBiquadFilter();filter.type='lowpass';
-    filter.frequency.value=kind==='bell'?5500:2600;
-    const partials=kind==='bell'?[[1,'sine',1],[2.02,'sine',.29],[3.94,'sine',.10]]:[[1,'triangle',1],[2,'sine',.28],[3,'sine',.09]];
-    partials.forEach(([multiple,type,level])=>{
-      const o=ctx.createOscillator(); const g=ctx.createGain();
-      o.type=type;o.frequency.setValueAtTime(hz*multiple,at);g.gain.value=level;
-      o.connect(g);g.connect(filter);o.start(at);o.stop(at+Math.max(.35,seconds+1.4));
-    });
-    filter.connect(envelope);envelope.connect(master);
-  }
-  function schedule(){
-    if(!playing || !ctx) return;
-    while(nextBeat<ctx.currentTime+.65){
-      const [pitch,len]=melody[notePos];
-      const dur=len*beatSeconds;
-      voice(pitch,nextBeat,Math.max(.28,dur*.85),'koto',.84);
-      // 鈴の余韻、低音の合いの手で初春らしい響きを演出。
-      if([0,8,16,24].includes(notePos)){
-        voice(pitch+12,nextBeat+.04,.95,'bell',.8);
-        voice(48,nextBeat,1.7,'koto',.23);
-      }
-      if([4,12,20,28].includes(notePos)) voice(55,nextBeat,.9,'koto',.16);
-      nextBeat+=dur;notePos=(notePos+1)%melody.length;
-    }
-  }
-  audioButton.addEventListener('click',async () => {
-    if(!AudioCtx){ musicState.textContent='このブラウザは音声再生に対応していません。';return; }
-    try {
-      if(!ctx){ctx=new AudioCtx();master=ctx.createGain();master.gain.value=Number(volumeInput.value)/100;master.connect(ctx.destination);}
-      if(playing){playing=false;clearInterval(loopTimer);loopTimer=null;await ctx.suspend();audioButton.textContent='♪ BGMを再生';audioButton.setAttribute('aria-pressed','false');musicState.textContent='停止中';}
-      else {await ctx.resume();playing=true;nextBeat=ctx.currentTime+.05;notePos=0;schedule();loopTimer=setInterval(schedule,180);audioButton.textContent='Ⅱ BGMを停止';audioButton.setAttribute('aria-pressed','true');musicState.textContent='再生中';}
-    } catch(e) {musicState.textContent='BGMを再生できませんでした。';}
-  });
-  volumeInput.addEventListener('input',() => {if(master && ctx)master.gain.setTargetAtTime(Number(volumeInput.value)/100,ctx.currentTime,.04);});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden && playing){audioButton.click();}});
+
 })();
 </script></body>
 </html>
