@@ -227,6 +227,34 @@ a{text-decoration:none;color:inherit}
 .volume-label input{accent-color:#e3bd73;width:130px}
 .music-state{font-size:12px;color:#d6bd84}
 @media(max-width:740px){.music-inner{flex-direction:column;align-items:stretch;text-align:center}.fortune-stage{padding:32px 14px}.fortune-actions{flex-direction:column}.fortune-button,.fortune-secondary{width:min(300px,100%)}.greeting-text{font-size:14px!important}.hero-title .sub{font-size:clamp(20px,5vw,31px)!important}.fortune-slip{width:min(340px,100%)}}
+
+/* 2027 新春・明るい和紙と朱赤の配色 */
+:root{--red-dark:#9f202b;--red:#bf2936;--red-bright:#e04b4e;--gold:#bb8326;--gold-light:#f5d992;--gold-deep:#926115;--cream:#fffbf3;--paper:#fffef9;--ink:#572b2a;--muted:#76564a;--line:rgba(162,79,52,.22)}
+body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,153,.40),transparent 30%),radial-gradient(circle at 90% 37%,rgba(244,167,139,.24),transparent 30%),linear-gradient(180deg,#fffaf0 0%,#fff2dc 48%,#fffaf0 100%)}
+.bg-lights span{background:#d5a04e;opacity:.3;box-shadow:0 0 12px rgba(214,151,57,.32)}
+.bg-pattern:before,.bg-pattern:after{border-color:rgba(175,90,53,.17)}
+.header{background:rgba(185,41,52,.97);border-bottom:2px solid rgba(249,210,128,.65);color:#fff8e8}
+.brand small{color:#ffe0a0}.navlinks a{background:rgba(255,255,255,.12);border-color:rgba(255,238,192,.34)}
+.hero{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,239,210,.22))}
+.top-chip{background:#fff9eb;border:1px solid #dfb778;color:#a0372d}.top-chip:before,.top-chip:after{color:#cf8228}
+.hero-kicker,.hero-lead{color:#88382e}.hero-title .sub{color:#9c3132}
+.gold-text{background:linear-gradient(180deg,#bf6d22 0%,#d49a3b 38%,#8d421f 76%,#bd802b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-text,.hero-note{color:#744c40}.btn.secondary{background:#fff8e9;border-color:#c58a52;color:#9f3530}
+.banner-line{background:linear-gradient(90deg,#f9e3b6,#fff5dc,#f9e3b6);border-top:1px solid #e8bb70;border-bottom:1px solid #e8bb70}
+.banner-track{color:#a54a35}
+.section-label{color:#ad6832}.section-title{color:#8c3430}.section-title strong{color:#b77727}
+.intro{background:rgba(255,255,255,.35)}.intro-copy p,.greeting-text{color:#67483d!important}.signature{color:#a66b2c}
+.fortune-section{background:radial-gradient(circle at 50% 0%,rgba(255,213,133,.43),transparent 60%),linear-gradient(180deg,#fff2db,#ffebd3 56%,#fff6e6);border-color:#e9c189}
+.fortune-intro{color:#74483c}.fortune-stage{background:rgba(255,255,255,.82);border:2px solid #e7ba74;box-shadow:0 18px 38px rgba(133,58,33,.12)}
+.fortune-secondary{background:#fff5e6;color:#943e2c;border-color:#d5a468}.fortune-hint,.fortune-result-label,.fortune-disclaimer{color:#916447}
+.fortune-slip{box-shadow:0 12px 25px rgba(127,59,31,.17)}
+.music-section{background:linear-gradient(180deg,#fffaf0,#fce8d4);border-top:1px solid #eecb97}
+.music-description,.music-state,.volume-label{color:#75483b}
+.music-toggle{background:linear-gradient(145deg,#d74649,#af2939);color:#fff9e8;border-color:#f0bb78;box-shadow:0 8px 20px rgba(176,51,55,.17)}
+.cta-section{background:linear-gradient(180deg,#d4494f,#b42f3d);color:#fff8e8;border-top:3px solid #eed19d}
+.cta-section h2{color:#fff8ea}.cta-section p{color:#ffe9cf}.cta-section .btn.secondary{color:#fff8e8;border-color:#ffe0a0;background:rgba(255,255,255,.10)}
+.footer{background:#9c2432;color:#fff5df;border-top:2px solid #e9bb75}
+@media(max-width:720px){.top-kakizome-wrap{max-width:none}}
 </style>
 <meta content="水素サロン healより新年のご挨拶。お正月の和風BGMと、結果を共有できる新春おみくじをお楽しみください。" name="description"/></head>
 <body>
@@ -301,7 +329,7 @@ a{text-decoration:none;color:inherit}
 </div>
 </section>
 <section class="section music-section" id="music">
-<div class="wrap music-inner"><div><p class="section-label">NEW YEAR SOUNDS</p><h2 class="section-title">お正月の <strong class="gold-text">調べ</strong></h2><p class="music-description">新春のひとときに、オリジナルのやさしい和風BGMを。<br/>音を流す場合は再生ボタンを押してください。</p></div><div class="music-controls"><button aria-pressed="false" class="music-toggle" id="music-toggle" type="button">♪ BGMを再生</button><label class="volume-label" for="music-volume">音量 <input aria-label="BGMの音量" id="music-volume" max="100" min="0" type="range" value="28"/></label><span aria-live="polite" class="music-state" id="music-state">停止中</span></div></div>
+<div class="wrap music-inner"><div><p class="section-label">NEW YEAR SOUNDS</p><h2 class="section-title">お正月の <strong class="gold-text">調べ</strong></h2><p class="music-description">琴の音と澄んだ鈴が響く、オリジナルのお正月BGMを。<br/>音を流す場合は再生ボタンを押してください。</p></div><div class="music-controls"><button aria-pressed="false" class="music-toggle" id="music-toggle" type="button">♪ BGMを再生</button><label class="volume-label" for="music-volume">音量 <input aria-label="BGMの音量" id="music-volume" max="100" min="0" type="range" value="28"/></label><span aria-live="polite" class="music-state" id="music-state">停止中</span></div></div>
 </section>
 <section class="cta-section" id="contact">
 <h2>2027年も、<br/>どうぞよろしくお願いいたします。</h2>
@@ -320,14 +348,13 @@ a{text-decoration:none;color:inherit}
   'use strict';
   // Results are identified by stable IDs so shared links always reveal the same fortune.
   const fortunes = [
-    {id:'daikichi', rank:'大吉', message:'笑顔が福を呼ぶ、晴れやかな一年。', advice:'小さな喜びを大切に。感謝のひとことが幸運の種になります。'},
-    {id:'chukichi', rank:'中吉', message:'ゆっくりと、良い流れが訪れる予感。', advice:'焦らず自分のペースで。一歩ずつの積み重ねを大切に。'},
-    {id:'shokichi', rank:'小吉', message:'身近なところに、うれしい発見。', advice:'いつもと少し違う道を歩くと新しい楽しみが見つかるかも。'},
-    {id:'kichi', rank:'吉', message:'心穏やかな日々に、福が宿る。', advice:'人とのご縁を大切に。やさしい言葉が幸運を広げます。'},
-    {id:'suekichi', rank:'末吉', message:'これから花ひらく、楽しみな一年。', advice:'大きく急がず、今できることから。芽吹きの時を楽しんで。'},
-    {id:'hankichi', rank:'半吉', message:'肩の力を抜けば、心に春風。', advice:'深呼吸してひと休み。余白の時間が明日を明るくします。'}
-  ];
-  const resultBefore = document.getElementById('fortune-before');
+    {id:'daikichi', rank:'大吉', message:'晴れやかな運気が広がる一年。', advice:'笑顔と感謝を忘れずに。新しい挑戦にも良い風が吹きそうです。'},
+    {id:'kichi', rank:'吉', message:'穏やかな福が、少しずつ訪れる年。', advice:'身近な人とのご縁を大切に。何気ない日々に喜びが見つかります。'},
+    {id:'chukichi', rank:'中吉', message:'ひとつずつ、願いが形になる予感。', advice:'焦らず丁寧に進めば、確かな手応えを感じられそうです。'},
+    {id:'shokichi', rank:'小吉', message:'小さな幸せが、思いがけない所に。', advice:'いつもと違う道や新しい趣味に、心が弾む出会いがあるかも。'},
+    {id:'suekichi', rank:'末吉', message:'ゆっくりと、春を待つような一年。', advice:'急がずに土台を整えましょう。積み重ねが後半の笑顔につながります。'},
+    {id:'kyo', rank:'凶', message:'無理をせず、足元を見つめる時。', advice:'今日はひと息ついて心を整えて。慎重な一歩が明日の運を開きます。'}
+  ];  const resultBefore = document.getElementById('fortune-before');
   const resultAfter = document.getElementById('fortune-after');
   const status = document.getElementById('share-status');
   let current = null;
@@ -395,39 +422,58 @@ a{text-decoration:none;color:inherit}
   const linked = fortunes.find(f => f.id===fromLink);
   if (linked) renderFortune(linked);
 
-  // Original short Japanese pentatonic-inspired tune, generated in the browser.
-  // Audio starts only after a user gesture; no external audio files or libraries.
+  // 2027年用に作曲したオリジナルの新春BGM。既存楽曲の再現ではありません。
+  // 琴のはじく音、澄んだ鈴、控えめな低音をWeb Audio APIで合成します。
   const audioButton=document.getElementById('music-toggle');
   const volumeInput=document.getElementById('music-volume');
   const musicState=document.getElementById('music-state');
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
   let ctx=null, master=null, playing=false, loopTimer=null, nextBeat=0, notePos=0;
+  // 「ド・レ・ミ・ソ・ラ」基調の華やかな、オリジナルの新春フレーズ。
+  // 値は半音数（C5 = 72）、長さは拍数。適度に間を空けてゆったり流す。
   const melody=[
-    [0,1.1],[2,.55],[4,.55],[7,1.2],[4,.8], [2,.8],[0,1.4],
-    [7,.8],[9,.8],[7,.8],[4,.8],[2,1.2],[0,1.6],
-    [4,.8],[7,.8],[9,1.2],[7,.8],[4,.8],[2,.8],[0,1.8]
+    [72,1],[76,.5],[79,.5],[81,1.5],[79,.5],[76,1],[74,1],[72,2],
+    [79,1],[81,.5],[84,.5],[81,1],[79,1],[76,1],[74,1],[72,2],
+    [76,1],[79,.5],[81,.5],[84,1.5],[81,.5],[79,1],[76,1],[74,2],
+    [72,.5],[74,.5],[76,1],[79,1],[76,1],[74,1],[72,3]
   ];
-  // Root C4, yo/ryo-like five-note sound with gentle bell/pluck timbre.
-  const semitones=[0,2,4,7,9,12,14,16,19,21];
-  function playTone(index, when, duration) {
-    if (!ctx || !master) return;
-    const semi=semitones[index]; const hz=261.625565*Math.pow(2,semi/12);
-    const gain=ctx.createGain(); gain.gain.setValueAtTime(.0001,when);
-    gain.gain.exponentialRampToValueAtTime(.12,when+.025);
-    gain.gain.exponentialRampToValueAtTime(.0001,when+Math.max(.3,duration*.93));
-    const osc=ctx.createOscillator(); osc.type='sine'; osc.frequency.setValueAtTime(hz,when);
-    const partial=ctx.createOscillator(); partial.type='sine'; partial.frequency.setValueAtTime(hz*2.01,when);
-    const pg=ctx.createGain(); pg.gain.value=.13;
-    osc.connect(gain); partial.connect(pg); pg.connect(gain); gain.connect(master);
-    osc.start(when); partial.start(when); osc.stop(when+Math.max(.35,duration)); partial.stop(when+Math.max(.35,duration));
+  const beatSeconds=.46;
+  function voice(note,at,seconds,kind='koto',strength=1){
+    if(!ctx || !master) return;
+    const hz=440*Math.pow(2,(note-69)/12);
+    const envelope=ctx.createGain();
+    envelope.gain.setValueAtTime(.0001,at);
+    if(kind==='bell'){
+      envelope.gain.exponentialRampToValueAtTime(.055*strength,at+.012);
+      envelope.gain.exponentialRampToValueAtTime(.0001,at+Math.min(2.8,seconds+1.2));
+    }else{
+      envelope.gain.exponentialRampToValueAtTime(.115*strength,at+.014);
+      envelope.gain.exponentialRampToValueAtTime(.045*strength,at+.12);
+      envelope.gain.exponentialRampToValueAtTime(.0001,at+Math.max(.3,seconds*.94));
+    }
+    const filter=ctx.createBiquadFilter();filter.type='lowpass';
+    filter.frequency.value=kind==='bell'?5500:2600;
+    const partials=kind==='bell'?[[1,'sine',1],[2.02,'sine',.29],[3.94,'sine',.10]]:[[1,'triangle',1],[2,'sine',.28],[3,'sine',.09]];
+    partials.forEach(([multiple,type,level])=>{
+      const o=ctx.createOscillator(); const g=ctx.createGain();
+      o.type=type;o.frequency.setValueAtTime(hz*multiple,at);g.gain.value=level;
+      o.connect(g);g.connect(filter);o.start(at);o.stop(at+Math.max(.35,seconds+1.4));
+    });
+    filter.connect(envelope);envelope.connect(master);
   }
-  function schedule() {
-    if (!playing || !ctx) return;
-    while (nextBeat < ctx.currentTime+.5) {
-      const [pitch,len]=melody[notePos]; const unit=.38;
-      playTone(pitch,nextBeat,len*unit);
-      if(notePos===0 || notePos===7 || notePos===13) playTone(0,nextBeat,len*unit*.9);
-      nextBeat += len*unit; notePos=(notePos+1)%melody.length;
+  function schedule(){
+    if(!playing || !ctx) return;
+    while(nextBeat<ctx.currentTime+.65){
+      const [pitch,len]=melody[notePos];
+      const dur=len*beatSeconds;
+      voice(pitch,nextBeat,Math.max(.28,dur*.85),'koto',.84);
+      // 鈴の余韻、低音の合いの手で初春らしい響きを演出。
+      if([0,8,16,24].includes(notePos)){
+        voice(pitch+12,nextBeat+.04,.95,'bell',.8);
+        voice(48,nextBeat,1.7,'koto',.23);
+      }
+      if([4,12,20,28].includes(notePos)) voice(55,nextBeat,.9,'koto',.16);
+      nextBeat+=dur;notePos=(notePos+1)%melody.length;
     }
   }
   audioButton.addEventListener('click',async () => {
