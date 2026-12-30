@@ -352,7 +352,7 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
       <p id="newyear-audio-status" class="newyear-audio-status" role="status">音が出ない場合は、こちらのボタンを押してください。</p>
     </div>
     <div class="local-newyear-music">
-      <video id="newyear-video" src="line_oa_chat_261230_135951.mp4" autoplay playsinline loop controls preload="auto" aria-label="新春の音楽動画"></video>
+      <video id="newyear-video" src="line_oa_chat_261230_135951.mp4" autoplay muted playsinline webkit-playsinline loop controls preload="auto" aria-label="新春の音楽動画"></video>
     </div>
   </div>
 </section>
@@ -456,54 +456,54 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
   const button = document.getElementById('enable-newyear-audio');
   const status = document.getElementById('newyear-audio-status');
   if (!video || !button || !status) return;
-  let soundEnabled = false;
-  function showStatus() {
-    button.textContent = video.muted ? '♪ 音を出す' : '♪ 音を消す';
+
+  // Muted autoplay is the browser-supported path for playback without a gesture.
+  video.defaultMuted = true;
+  video.muted = true;
+  function updateUI() {
+    button.textContent = video.muted ? '♪ 音を出して再生' : '♪ 音を消す';
     status.textContent = video.muted
-      ? '動画は自動再生中です。画面をタップまたはクリックすると音が出ます。'
+      ? '動画は無音で自動再生します。音楽を聴くには「音を出して再生」を押してください。'
       : 'BGMを再生中です。';
   }
-  async function tryAudiblePlay() {
-    try {
-      video.muted = false;
-      await video.play();
-      soundEnabled = true;
-      showStatus();
-      return true;
-    } catch (e) { return false; }
-  }
-  async function startAutoplay() {
-    if (await tryAudiblePlay()) return;
-    // Sound-on autoplay may be disallowed. Keep the video moving anyway.
+  async function playMuted() {
     video.muted = true;
     video.defaultMuted = true;
-    try { await video.play(); showStatus(); }
-    catch (e) { status.textContent = '再生するには画面をタップしてください。'; }
+    try { await video.play(); }
+    catch (error) { status.textContent = '自動再生が制限されています。「音を出して再生」を押してください。'; return; }
+    updateUI();
   }
-  async function enableOnFirstInteraction() {
-    if (soundEnabled) return;
+  async function enableSound() {
     video.muted = false;
     video.defaultMuted = false;
-    try { await video.play(); soundEnabled = true; showStatus(); }
-    catch (e) { video.muted = true; showStatus(); }
-  }
-  button.addEventListener('click', async function(e) {
-    e.stopPropagation();
-    if (video.muted || video.paused) {
-      await enableOnFirstInteraction();
-    } else {
+    try { await video.play(); updateUI(); }
+    catch (error) {
       video.muted = true;
-      soundEnabled = false;
-      showStatus();
+      updateUI();
     }
+  }
+  button.addEventListener('click', async function(event) {
+    event.stopPropagation();
+    if (video.muted || video.paused) await enableSound();
+    else { video.muted = true; updateUI(); }
   });
-  document.addEventListener('pointerdown', enableOnFirstInteraction, { once: true, passive: true });
-  document.addEventListener('keydown', enableOnFirstInteraction, { once: true });
-  // Starting when media is ready also helps when the file is initially slow to load.
-  video.addEventListener('loadeddata', function() {
-    if (video.paused && !soundEnabled) startAutoplay();
-  }, { once: true });
-  startAutoplay();
+
+  // First user interaction elsewhere can unlock sound, without hijacking media controls.
+  function firstInteraction(event) {
+    if (event.target.closest('#enable-newyear-audio, #newyear-video')) return;
+    if (video.muted) enableSound();
+  }
+  document.addEventListener('pointerdown', firstInteraction, {once:true, passive:true});
+  document.addEventListener('keydown', function firstKey(event) {
+    if (event.key === 'Tab') return;
+    document.removeEventListener('keydown', firstKey);
+    if (video.muted) enableSound();
+  });
+  video.addEventListener('error', function() {
+    status.textContent = '動画を読み込めませんでした。MP4ファイルがHTMLと同じ場所にあるかご確認ください。';
+  });
+  updateUI();
+  playMuted();
 })();
 </script>
 </body>
