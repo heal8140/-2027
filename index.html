@@ -269,6 +269,21 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 .enable-newyear-audio{display:inline-block;margin-top:22px;padding:13px 24px;border:1px solid #c5995f;border-radius:999px;background:linear-gradient(135deg,#cf494c,#ad2939);color:white;font-weight:700;font-size:15px;cursor:pointer}
 .newyear-audio-status{font-size:13px;color:#84584a;margin-top:10px}
 @media(max-width:740px){.local-newyear-music{width:min(100%,320px);flex:initial}}
+
+/* 新年BGMの再生確認ダイアログ */
+.newyear-sound-overlay{position:fixed;inset:0;z-index:99999;display:flex;justify-content:center;align-items:center;padding:22px;background:rgba(71,30,27,.55);backdrop-filter:blur(5px)}
+.newyear-sound-overlay[hidden]{display:none!important}
+.newyear-sound-dialog{width:min(100%,440px);padding:38px 28px 35px;text-align:center;background:linear-gradient(160deg,#fffef8,#ffecd5);border:2px solid #d6ad67;border-radius:20px;box-shadow:0 22px 70px rgba(67,25,23,.25);color:#68352e;position:relative}
+.newyear-sound-dialog:before{content:"";position:absolute;inset:8px;border:1px solid rgba(180,130,60,.3);border-radius:14px;pointer-events:none}
+.newyear-sound-mark{font-size:38px;color:#b78833;line-height:1.2;margin-bottom:12px}
+.newyear-sound-kicker{font-size:11px;letter-spacing:.23em;font-weight:700;color:#ac7d43;margin:0 0 12px}
+.newyear-sound-dialog h2{font-family:'Noto Serif JP',serif;font-size:clamp(25px,5vw,32px);line-height:1.55;color:#982f37;margin:0 0 14px}
+.newyear-sound-dialog p#newyear-sound-desc{font-size:14px;line-height:1.9;color:#7a5446;margin:0 0 24px}
+.newyear-sound-choices{display:flex;flex-direction:column;gap:12px;position:relative}
+.newyear-sound-choices button{font:inherit;font-weight:700;font-size:15px;cursor:pointer;border-radius:100px;padding:15px 22px;min-height:52px;transition:filter .2s,transform .2s}
+.newyear-sound-choices button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#newyear-sound-yes{background:linear-gradient(135deg,#d4494e,#a92735);color:#fff;border:1px solid #bf3540;box-shadow:0 5px 13px rgba(153,44,57,.17)}
+#newyear-sound-no{background:#fffdf7;color:#805344;border:1px solid #d7b98e}
 </style>
 <meta content="水素サロン healより新年のご挨拶。お正月の和風BGMと、結果を共有できる新春おみくじをお楽しみください。" name="description"/></head>
 <body>
@@ -349,10 +364,10 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
       <h2 class="section-title">お正月の <strong class="gold-text">調べ</strong></h2>
       <p class="music-description">お正月の音楽とともに、新年のひとときをお楽しみください。</p>
       <button id="enable-newyear-audio" class="enable-newyear-audio" type="button">♪ 音を出して再生</button>
-      <p id="newyear-audio-status" class="newyear-audio-status" role="status">音が出ない場合は、こちらのボタンを押してください。</p>
+      <p id="newyear-audio-status" class="newyear-audio-status" role="status">再生するかどうかを最初にお選びいただけます。</p>
     </div>
     <div class="local-newyear-music">
-      <video id="newyear-video" src="line_oa_chat_261230_135951.mp4" autoplay muted playsinline webkit-playsinline loop controls preload="auto" aria-label="新春の音楽動画"></video>
+      <video id="newyear-video" src="line_oa_chat_261230_135951.mp4" muted playsinline webkit-playsinline loop controls preload="metadata" aria-label="新春の音楽動画"></video>
     </div>
   </div>
 </section>
@@ -452,59 +467,73 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 </script>
 <script>
 (function(){
-  const video = document.getElementById('newyear-video');
-  const button = document.getElementById('enable-newyear-audio');
-  const status = document.getElementById('newyear-audio-status');
-  if (!video || !button || !status) return;
-
-  // Muted autoplay is the browser-supported path for playback without a gesture.
-  video.defaultMuted = true;
-  video.muted = true;
-  function updateUI() {
-    button.textContent = video.muted ? '♪ 音を出して再生' : '♪ 音を消す';
-    status.textContent = video.muted
-      ? '動画は無音で自動再生します。音楽を聴くには「音を出して再生」を押してください。'
-      : 'BGMを再生中です。';
+  const video=document.getElementById('newyear-video');
+  const button=document.getElementById('enable-newyear-audio');
+  const status=document.getElementById('newyear-audio-status');
+  const prompt=document.getElementById('newyear-sound-prompt');
+  const yes=document.getElementById('newyear-sound-yes');
+  const no=document.getElementById('newyear-sound-no');
+  if(!video||!button||!status||!prompt||!yes||!no)return;
+  const lastFocused=document.activeElement;
+  video.muted=true;
+  video.defaultMuted=true;
+  function closePrompt(){
+    prompt.hidden=true;
+    document.body.style.overflow='';
+    if(lastFocused&&lastFocused!==document.body&&typeof lastFocused.focus==='function')lastFocused.focus();
   }
-  async function playMuted() {
-    video.muted = true;
-    video.defaultMuted = true;
-    try { await video.play(); }
-    catch (error) { status.textContent = '自動再生が制限されています。「音を出して再生」を押してください。'; return; }
-    updateUI();
+  function reflect(){
+    button.textContent=(!video.muted&&!video.paused)?'♪ 音を止める':'♪ 音楽を再生する';
   }
-  async function enableSound() {
-    video.muted = false;
-    video.defaultMuted = false;
-    try { await video.play(); updateUI(); }
-    catch (error) {
-      video.muted = true;
-      updateUI();
-    }
+  function playSound(){
+    // Playback is initiated directly inside the visitor's click event.
+    video.muted=false;
+    video.defaultMuted=false;
+    video.currentTime=video.ended?0:video.currentTime;
+    const attempt=video.play();
+    status.textContent='BGMを再生中です。';
+    reflect();
+    if(attempt&&typeof attempt.catch==='function')attempt.catch(function(){
+      video.muted=true;
+      status.textContent='再生できませんでした。下のプレーヤーからお試しください。';
+      reflect();
+    });
   }
-  button.addEventListener('click', async function(event) {
-    event.stopPropagation();
-    if (video.muted || video.paused) await enableSound();
-    else { video.muted = true; updateUI(); }
+  yes.addEventListener('click',function(){
+    playSound();
+    closePrompt();
   });
-
-  // First user interaction elsewhere can unlock sound, without hijacking media controls.
-  function firstInteraction(event) {
-    if (event.target.closest('#enable-newyear-audio, #newyear-video')) return;
-    if (video.muted) enableSound();
-  }
-  document.addEventListener('pointerdown', firstInteraction, {once:true, passive:true});
-  document.addEventListener('keydown', function firstKey(event) {
-    if (event.key === 'Tab') return;
-    document.removeEventListener('keydown', firstKey);
-    if (video.muted) enableSound();
+  no.addEventListener('click',function(){
+    video.pause();
+    video.muted=true;
+    status.textContent='BGMは停止中です。後から音楽を再生できます。';
+    reflect();
+    closePrompt();
   });
-  video.addEventListener('error', function() {
-    status.textContent = '動画を読み込めませんでした。MP4ファイルがHTMLと同じ場所にあるかご確認ください。';
+  button.addEventListener('click',function(){
+    if(!video.muted&&!video.paused){video.pause();video.muted=true;status.textContent='BGMは停止中です。';reflect();}
+    else playSound();
   });
-  updateUI();
-  playMuted();
+  video.addEventListener('error',function(){
+    status.textContent='動画を読み込めませんでした。MP4ファイルがHTMLと同じ場所にあるかご確認ください。';
+  });
+  document.body.style.overflow='hidden';
+  yes.focus();
+  reflect();
 })();
 </script>
+
+<div id="newyear-sound-prompt" class="newyear-sound-overlay" role="dialog" aria-modal="true" aria-labelledby="newyear-sound-title" aria-describedby="newyear-sound-desc">
+  <div class="newyear-sound-dialog">
+    <div class="newyear-sound-mark" aria-hidden="true">♬</div>
+    <p class="newyear-sound-kicker">WELCOME TO 2027</p>
+    <h2 id="newyear-sound-title">お正月の音楽を<br>再生しますか？</h2>
+    <p id="newyear-sound-desc">新春の音楽とともに、<br>healからの新年のご挨拶をお楽しみください。</p>
+    <div class="newyear-sound-choices">
+      <button id="newyear-sound-yes" type="button">♪ 音楽を再生する</button>
+      <button id="newyear-sound-no" type="button">音楽なしで見る</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
