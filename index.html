@@ -452,26 +452,58 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 </script>
 <script>
 (function(){
- const video=document.getElementById('newyear-video');
- const button=document.getElementById('enable-newyear-audio');
- const status=document.getElementById('newyear-audio-status');
- if(!video||!button) return;
- async function start(){
-   try {video.muted=false;await video.play();button.textContent='♪ 音を消す';status.textContent='BGMを再生中です。';}
-   catch(e){
-     video.muted=true;
-     try{await video.play();status.textContent='ブラウザの制限により無音で再生しています。ボタンを押すと音が出ます。';}
-     catch(x){status.textContent='再生ボタンを押すと音楽が流れます。';}
-   }
- }
- button.addEventListener('click',async function(){
-   if(video.paused){video.muted=false;try{await video.play();}catch(e){status.textContent='動画の再生ができませんでした。';return;}}
-   else video.muted=!video.muted;
-   const audible=!video.muted;
-   button.textContent=audible?'♪ 音を消す':'♪ 音を出して再生';
-   status.textContent=audible?'BGMを再生中です。':'無音で再生中です。';
- });
- start();
+  const video = document.getElementById('newyear-video');
+  const button = document.getElementById('enable-newyear-audio');
+  const status = document.getElementById('newyear-audio-status');
+  if (!video || !button || !status) return;
+  let soundEnabled = false;
+  function showStatus() {
+    button.textContent = video.muted ? '♪ 音を出す' : '♪ 音を消す';
+    status.textContent = video.muted
+      ? '動画は自動再生中です。画面をタップまたはクリックすると音が出ます。'
+      : 'BGMを再生中です。';
+  }
+  async function tryAudiblePlay() {
+    try {
+      video.muted = false;
+      await video.play();
+      soundEnabled = true;
+      showStatus();
+      return true;
+    } catch (e) { return false; }
+  }
+  async function startAutoplay() {
+    if (await tryAudiblePlay()) return;
+    // Sound-on autoplay may be disallowed. Keep the video moving anyway.
+    video.muted = true;
+    video.defaultMuted = true;
+    try { await video.play(); showStatus(); }
+    catch (e) { status.textContent = '再生するには画面をタップしてください。'; }
+  }
+  async function enableOnFirstInteraction() {
+    if (soundEnabled) return;
+    video.muted = false;
+    video.defaultMuted = false;
+    try { await video.play(); soundEnabled = true; showStatus(); }
+    catch (e) { video.muted = true; showStatus(); }
+  }
+  button.addEventListener('click', async function(e) {
+    e.stopPropagation();
+    if (video.muted || video.paused) {
+      await enableOnFirstInteraction();
+    } else {
+      video.muted = true;
+      soundEnabled = false;
+      showStatus();
+    }
+  });
+  document.addEventListener('pointerdown', enableOnFirstInteraction, { once: true, passive: true });
+  document.addEventListener('keydown', enableOnFirstInteraction, { once: true });
+  // Starting when media is ready also helps when the file is initially slow to load.
+  video.addEventListener('loadeddata', function() {
+    if (video.paused && !soundEnabled) startAutoplay();
+  }, { once: true });
+  startAutoplay();
 })();
 </script>
 </body>
