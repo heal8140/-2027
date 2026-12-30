@@ -327,6 +327,60 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 .fortune-fact-label{font-size:12px;letter-spacing:.08em;font-weight:900;color:#9b5e32;margin:0 0 9px!important}
 .fortune-advice{max-width:330px;font-size:13px!important;line-height:1.9!important;color:#62483e!important;text-align:center}
 .fortune-slip-inner{min-height:390px}
+
+/* v15 add-ons: omamori, ema, opening animation */
+.fortune-stage.animating .fortune-draw-image{animation:omikujiOpen .95s ease-in-out forwards;transform-origin:center top}
+.fortune-stage.animating #draw-fortune{opacity:.65;pointer-events:none}
+.fortune-draw-image{transition:transform .35s ease,opacity .35s ease,filter .35s ease}
+@keyframes omikujiOpen{0%{transform:translateY(0) rotate(0) scale(1);opacity:1;filter:blur(0)}20%{transform:translateY(-6px) rotate(-2.5deg) scale(1.02)}40%{transform:translateY(-2px) rotate(2.5deg) scale(1.01)}60%{transform:translateY(-10px) rotate(-1deg) scale(.99)}100%{transform:translateY(-18px) rotateX(68deg) scale(.92);opacity:0;filter:blur(4px)}}
+.fortune-stage.animating .fortune-hint{opacity:.35}
+.fortune-fact-label{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.16em;color:#a17336}
+.omamori-panel{margin-top:28px;padding:24px 20px;background:linear-gradient(180deg,#fff8ed,#fff2dc);border:1px solid #ecd1a0;border-radius:22px;box-shadow:0 12px 24px rgba(162,95,42,.10)}
+.omamori-grid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:center}
+.omamori-copy{text-align:left;color:#734639}
+.omamori-copy h3{margin:0 0 10px;font-size:23px;color:#8e2b2f}
+.omamori-copy p{margin:0;line-height:1.95;font-size:14px}
+.omamori-card{justify-self:center;width:220px;min-height:310px;padding:20px 16px 24px;background:linear-gradient(145deg,#f9e4ab,#dca743 55%,#b57a24);border:4px solid #9d6f2a;border-radius:34px 34px 18px 18px;position:relative;box-shadow:0 18px 32px rgba(140,84,33,.22);display:flex;flex-direction:column;align-items:center;text-align:center;color:#5d231c;overflow:hidden}
+.omamori-card:before{content:"";position:absolute;inset:10px;border:1px solid rgba(118,75,24,.45);border-radius:24px 24px 10px 10px}
+.omamori-card:after{content:"";position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:78px;height:38px;border-radius:16px 16px 10px 10px;background:linear-gradient(180deg,#fff7e4,#efd08d);border:2px solid rgba(155,109,31,.55)}
+.omamori-knot{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:26px;line-height:1;color:#b0373e;z-index:1}
+.omamori-title{margin-top:42px;font-size:14px;letter-spacing:.28em;font-weight:800}
+.omamori-rank{margin-top:18px;font:900 54px/1.1 'Noto Serif JP',serif;letter-spacing:.08em}
+.omamori-line{margin-top:16px;font:700 17px/1.85 'Noto Serif JP',serif;max-width:9em}
+.omamori-brand{margin-top:auto;font-size:12px;letter-spacing:.18em}
+.omamori-card[data-rank="大吉"] .omamori-rank{color:#9f1e2e}.omamori-card[data-rank="吉"] .omamori-rank{color:#8d3320}.omamori-card[data-rank="中吉"] .omamori-rank{color:#9a4a12}.omamori-card[data-rank="小吉"] .omamori-rank{color:#935425}.omamori-card[data-rank="末吉"] .omamori-rank{color:#805a35}.omamori-card[data-rank="凶"] .omamori-rank{color:#5e3848}
+.fortune-subactions{margin-top:18px}
+.ema-section{background:linear-gradient(180deg,#fff7e8,#ffedd6 58%,#fff7e8);border-top:1px solid #edd1a1}
+.ema-intro{max-width:720px;margin:18px auto 28px;color:#74483c;line-height:2.1;font-size:16px;text-align:center}
+.ema-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:26px;align-items:start}
+.ema-form,.ema-preview-wrap{background:rgba(255,255,255,.75);border:1px solid #e7c688;border-radius:24px;padding:24px;box-shadow:0 12px 28px rgba(162,95,42,.10)}
+.ema-form label{display:block;margin-bottom:12px;font-weight:800;color:#8b4333;letter-spacing:.08em}
+.ema-form textarea{width:100%;min-height:128px;padding:16px;border-radius:18px;border:1px solid #e3c08b;background:#fffdf8;color:#5b4033;font:500 16px/1.8 'Noto Serif JP',serif;resize:vertical;box-sizing:border-box}
+.ema-form textarea:focus{outline:2px solid rgba(185,122,43,.28);border-color:#c9893a}
+.ema-preview-wrap h3{margin:0 0 14px;text-align:center;color:#8e2b2f;font-size:20px}
+.ema-board{width:100%;aspect-ratio:5/6;background:linear-gradient(180deg,#f0d49a,#d9a654);border:4px solid #9b6f2e;border-radius:18px 18px 28px 28px;position:relative;box-shadow:0 18px 30px rgba(140,84,33,.18);padding:34px 24px 26px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;color:#5d281e}
+.ema-board:before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:90px;height:28px;border-radius:14px 14px 8px 8px;background:linear-gradient(180deg,#fff5db,#edd39b);border:2px solid rgba(155,109,31,.55)}
+.ema-board:after{content:"願";position:absolute;top:22px;right:24px;font:900 28px/1 'Noto Serif JP',serif;color:#9f1e2e;opacity:.12}
+.ema-board-title{margin-top:8px;font-size:12px;font-weight:900;letter-spacing:.28em}
+.ema-board-text{margin:28px 0 0;width:100%;font:700 20px/2 'Noto Serif JP',serif;text-align:center;white-space:pre-wrap;word-break:break-word}
+.ema-board-footer{margin-top:auto;font-size:12px;letter-spacing:.18em}
+
+.kyo-knot-panel{margin-top:20px;padding:20px;background:linear-gradient(180deg,#fff8ef,#fff0de);border:1px solid #e9c78f;border-radius:22px;box-shadow:0 12px 24px rgba(162,95,42,.08);text-align:center}
+.kyo-knot-panel h3{margin:0 0 8px;font-size:22px;color:#8e2b2f}
+.kyo-knot-panel p{margin:0 auto;color:#74483c;line-height:1.95;max-width:640px;font-size:14px}
+.kyo-knot-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.kyo-tie-scene{margin:18px auto 0;max-width:420px;padding:18px 16px 20px;background:linear-gradient(180deg,#fffdf8,#fff6ea);border:1px solid #ead4ad;border-radius:18px}
+.kyo-branch{position:relative;height:84px;margin:0 auto 10px;width:240px}
+.kyo-branch:before{content:"";position:absolute;left:16px;right:16px;top:42px;height:6px;background:linear-gradient(90deg,#8b5e3c,#6f4326);border-radius:999px;transform:rotate(6deg)}
+.kyo-slip-tied{position:absolute;left:50%;top:18px;transform:translateX(-50%) rotate(-3deg);width:92px;height:42px;border-radius:8px;background:#fff9ef;border:1px solid #d4b27c;box-shadow:0 8px 16px rgba(0,0,0,.08)}
+.kyo-slip-tied:before,.kyo-slip-tied:after{content:"";position:absolute;top:40px;width:2px;height:26px;background:#c2454d}
+.kyo-slip-tied:before{left:39px;transform:rotate(20deg)}
+.kyo-slip-tied:after{right:39px;transform:rotate(-20deg)}
+.kyo-slip-tied span{position:absolute;inset:0;display:grid;place-items:center;color:#8e2b2f;font:800 16px/1 'Noto Serif JP',serif;letter-spacing:.18em}
+.kyo-tied-message{font-size:13px!important;color:#8a5b47!important;margin-top:8px!important}
+
+@media(max-width:860px){.omamori-grid,.ema-stage{grid-template-columns:1fr}.omamori-copy{text-align:center}.ema-preview-wrap{order:-1}}
+
 </style>
 <meta content="水素サロン healより新年のご挨拶。お正月の和風BGMと、結果を共有できる新春おみくじをお楽しみください。" name="description"/></head>
 <body>
@@ -393,11 +447,66 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 <div aria-live="polite" class="fortune-after" hidden="" id="fortune-after">
 <p class="fortune-result-label">— 2027 新春おみくじ —</p>
 <div class="fortune-slip"><div class="fortune-slip-inner"><span class="fortune-mini">水素サロン heal</span><span class="fortune-rank" id="fortune-rank">大吉</span><p class="fortune-message" id="fortune-message"></p><div aria-hidden="true" class="fortune-ornament">✿ ─── ✿</div><p class="fortune-fact-label">今日の水素・レプトン豆知識</p><p class="fortune-advice" id="fortune-advice"></p></div></div>
+<div class="omamori-panel">
+  <div class="omamori-grid">
+    <div class="omamori-card" data-rank="大吉" id="omamori-card">
+      <span aria-hidden="true" class="omamori-knot">❀</span>
+      <span class="omamori-title">開運御守</span>
+      <span class="omamori-rank" id="omamori-rank">大吉</span>
+      <span class="omamori-line" id="omamori-line">福を呼び込む一年に。</span>
+      <span class="omamori-brand">hydrogen salon heal</span>
+    </div>
+    <div class="omamori-copy">
+      <h3>デジタル開運お守り</h3>
+      <p id="omamori-copy">引いた運勢に合わせて、あなただけのお守りが現れます。保存して、今年の小さな縁起物としてお使いください。</p>
+      <div class="fortune-actions fortune-subactions"><button class="fortune-secondary" id="download-omamori" type="button">お守りを保存</button></div>
+    </div>
+  </div>
+</div>
 <div class="fortune-actions"><button class="fortune-button" id="share-fortune" type="button">結果を共有する</button><button class="fortune-secondary" id="copy-fortune" type="button">共有リンクをコピー</button><button class="fortune-secondary" id="redraw-fortune" type="button">もう一度引く</button></div>
 <p class="fortune-hint" id="share-status" role="status"></p>
+
+<div class="kyo-knot-panel" id="kyo-knot-panel" hidden>
+  <h3>凶を結んで、気持ちを切り替える</h3>
+  <p>神社でおみくじを結ぶように、凶をそっと結んで厄を預けるイメージです。結び終えたら、前向きな気持ちで新しい一年を始めましょう。</p>
+  <div class="kyo-knot-actions" id="kyo-knot-actions">
+    <button class="fortune-button" id="tie-kyo" type="button">凶を結ぶ</button>
+  </div>
+  <div class="kyo-tie-scene" id="kyo-tie-scene" hidden>
+    <div class="kyo-branch"><div class="kyo-slip-tied"><span>凶</span></div></div>
+    <p class="kyo-tied-message">凶を結びました。ここから運気を整えて、ゆっくり開運していきましょう。</p>
+  </div>
+</div>
+
 </div>
 </div>
 <p class="fortune-disclaimer">※ おみくじは新年を楽しむための演出です。結果に実際の運勢を保証するものではありません。</p>
+</div>
+</section>
+<section class="section ema-section" id="ema">
+<div class="wrap ema-wrap">
+<p class="section-label">NEW YEAR EMA</p>
+<h2 class="section-title">願いごと <strong class="gold-text">絵馬</strong></h2>
+<p class="ema-intro">今年の願いをひとこと書いて、healオリジナルのデジタル絵馬を作れます。ご自身の目標や、ご家族への願いなど、お気軽にどうぞ。</p>
+<div class="ema-stage">
+  <div class="ema-form">
+    <label for="ema-input">願いごとを入力</label>
+    <textarea id="ema-input" maxlength="60" placeholder="例：笑顔で穏やかな一年になりますように"></textarea>
+    <div class="fortune-actions">
+      <button class="fortune-button" id="make-ema" type="button">絵馬をつくる</button>
+      <button class="fortune-secondary" id="download-ema" type="button">絵馬を保存</button>
+    </div>
+    <p class="fortune-hint" id="ema-status">入力すると右側にデジタル絵馬が表示されます。</p>
+  </div>
+  <div class="ema-preview-wrap">
+    <h3>今年のデジタル絵馬</h3>
+    <div class="ema-board" id="ema-board">
+      <div class="ema-board-title">新春祈願</div>
+      <div class="ema-board-text" id="ema-board-text">笑顔で穏やかな一年になりますように</div>
+      <div class="ema-board-footer">水素サロン heal</div>
+    </div>
+  </div>
+</div>
 </div>
 </section>
 <section class="cta-section" id="contact">
@@ -416,55 +525,30 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 (() => {
   'use strict';
   // Each fortune rank has several unique lines; sharing preserves exact variant.
-  const fortunes = [
-    {"id":"daikichi-1","rank":"大吉","message":"新しい年に、うれしい出会いの予感。","advice":"水素は活性酸素を除去し病気になりづらい身体づくりのサポートをしてくれます。"},
-    {"id":"daikichi-2","rank":"大吉","message":"笑顔が福を呼ぶ、晴れやかな一日。","advice":"私たちが「水素ガス」と呼ぶものは、主に水素原子が2つ結びついた分子「H₂」です。"},
-    {"id":"daikichi-3","rank":"大吉","message":"今年の主役は、あなたの一歩。","advice":"レプトンガスは、healでご案内している水素と酸素の混合ガスです。鼻カニューラを使って吸入します。"},
-    {"id":"daikichi-4","rank":"大吉","message":"小さな挑戦が、大きな喜びに。","advice":"水素は無色・無臭の気体。香りがないからこそ、音楽を聴きながらくつろぐ時間にもなじみます。"},
-    {"id":"daikichi-5","rank":"大吉","message":"追い風に乗って、心も軽やかに。","advice":"「水素水」は水に水素分子を溶かしたもの。一方、水素ガス吸入は気体を吸う方法です。"},
-    {"id":"daikichi-6","rank":"大吉","message":"おめでたい一年の幕開けです。","advice":"水素は宇宙で最も多く存在する元素。星々を形づくる重要な材料でもあります。"},
-    {"id":"kichi-1","rank":"吉","message":"日常の中に、うれしい発見が。","advice":"水の化学式は「H₂O」。水素2つと酸素1つが結びついた分子です。"},
-    {"id":"kichi-2","rank":"吉","message":"良いご縁を、大切に育てる一年。","advice":"水素ガスは空気よりもずっと軽い気体。その性質は、気体を扱うときの安全対策にも関係します。"},
-    {"id":"kichi-3","rank":"吉","message":"ゆっくり進むほど、景色が見える。","advice":"レプトンガスの「水素＋酸素」という組み合わせは、水素だけのガスとは異なります。機器ごとの仕様確認が大切です。"},
-    {"id":"kichi-4","rank":"吉","message":"いつもの道にも、小さな福が。","advice":"水素はエネルギー分野でも注目される元素。燃料電池など、さまざまな技術に使われています。"},
-    {"id":"kichi-5","rank":"吉","message":"今ある幸せに目を向けて。","advice":"水素分子は「H₂」、酸素分子は「O₂」。数字の2は、原子2つでひとつの分子になっていることを示します。"},
-    {"id":"kichi-6","rank":"吉","message":"心の余白が、新しい運を呼びます。","advice":"水素を含む商品や機器でも、発生量・濃度・使用方法は同じとは限りません。表示を確かめるのがポイントです。"},
-    {"id":"chukichi-1","rank":"中吉","message":"積み重ねが、実を結びそう。","advice":"「高濃度水素」という言葉だけでは、実際の水素量までは分かりません。濃度と流量は別の指標です。"},
-    {"id":"chukichi-2","rank":"中吉","message":"今日は焦らず、自分のペースで。","advice":"レプトンガスは、healで取り扱う水素と酸素の混合ガス。詳しい機器情報はスタッフにお尋ねください。"},
-    {"id":"chukichi-3","rank":"中吉","message":"良い知らせは、案外近くに。","advice":"水素は地球の水や生き物を構成する物質にも含まれています。身近な元素のひとつです。"},
-    {"id":"chukichi-4","rank":"中吉","message":"迷ったときこそ、丁寧な一歩を。","advice":"気体の「流量」は、一定時間にどれだけ流れるかを示す数値。一般的にmL/分などで表示されます。"},
-    {"id":"chukichi-5","rank":"中吉","message":"楽しい予定をひとつ増やしてみて。","advice":"水素の学術研究は進められていますが、研究結果と個人への健康効果は分けて考える必要があります。"},
-    {"id":"chukichi-6","rank":"中吉","message":"新しい習慣が、良いきっかけに。","advice":"レプトンガスの吸入では鼻カニューラを使用します。体験前にご不安な点があればスタッフへご相談ください。"},
-    {"id":"shokichi-1","rank":"小吉","message":"小さな一歩が、明日の福に。","advice":"水素の元素記号は「H」。英語の「Hydrogen」に由来します。"},
-    {"id":"shokichi-2","rank":"小吉","message":"何気ない時間に、うれしい予感。","advice":"水素と酸素はどちらも無色の気体。見た目だけで成分や量を判断することはできません。"},
-    {"id":"shokichi-3","rank":"小吉","message":"今日のひと休みが、明日の元気に。","advice":"水素ガスと酸素ガスを世界初黄金比で混ぜたものがレプトンガス。healでの取り扱い内容はスタッフがご案内します。"},
-    {"id":"shokichi-4","rank":"小吉","message":"心を整える時間を、忘れずに。","advice":"水素分子H₂はとても小さな分子として知られています。身近な化学の話題にも登場します。"},
-    {"id":"shokichi-5","rank":"小吉","message":"一つの親切が、笑顔につながる。","advice":"水素関連機器は「水素発生量」と「混合ガスの総流量」を区別して比較すると分かりやすくなります。"},
-    {"id":"shokichi-6","rank":"小吉","message":"見逃していた幸せを見つける日。","advice":"水素吸入は医療行為としての効果が一律に保証されるものではありません。"},
-    {"id":"suekichi-1","rank":"末吉","message":"ゆっくり進んで、春を待ちましょう。","advice":"水素は、宇宙に広く存在する元素。遠い星も身近な水も、化学でつながっています。"},
-    {"id":"suekichi-2","rank":"末吉","message":"穏やかな歩みが、後の力に。","advice":"レプトンガスとは、healでご案内している水素と酸素の混合ガスのことです。"},
-    {"id":"suekichi-3","rank":"末吉","message":"今日は準備の日。楽しみはこれから。","advice":"水素ガスは無臭なので、においだけで漏れや濃度を判断することはできません。機器の適切な管理が大切です。"},
-    {"id":"suekichi-4","rank":"末吉","message":"心配しすぎず、気持ちをほどいて。","advice":"水素分子の式「H₂」は、化学の基本のひとつ。「H」ひとつの原子とは区別されます。"},
-    {"id":"suekichi-5","rank":"末吉","message":"小さな楽しみを、毎日ひとつ。","advice":"水素水と水素ガスは、どちらも「水素」という言葉を使いますが、利用方法は異なります。"},
-    {"id":"suekichi-6","rank":"末吉","message":"良い流れを迎えるための、準備期間。","advice":"気体の発生量や流量は、機器の型式や設定で異なります。具体的な数字は仕様表を確認しましょう。"},
-    {"id":"kyo-1","rank":"凶","message":"今日は少し慎重に、でも前向きに。","advice":"水素は身近な元素ですが、健康への働きについては研究段階の内容もあります。断定的な情報に注意しましょう。"},
-    {"id":"kyo-2","rank":"凶","message":"深呼吸して、次の一歩を考えよう。","advice":"「水素」と「酸素」は別の元素。水の中では結びついてH₂Oという分子をつくります。"},
-    {"id":"kyo-3","rank":"凶","message":"急がば回れ。ゆっくりで大丈夫。","advice":"ゴッドクリーナーによるデトックスを行う事で身体への負担を軽減できます。"},
-    {"id":"kyo-4","rank":"凶","message":"まずは自分をいたわる日に。","advice":"水素は非常に燃えやすい気体のため、取り扱いには安全管理が欠かせません。"},
-    {"id":"kyo-5","rank":"凶","message":"つまずきは、次へのヒント。","advice":"「cc/分」と「mL/分」は、同じ体積を表す単位です。1ccは1mLに相当します。"},
-    {"id":"kyo-6","rank":"凶","message":"運勢はひと休み。笑顔は忘れずに。","advice":"水素に関する話題はたくさんありますが、科学的に確かめられたことと期待されることを分けるのが大切です。"}
-  ];
+  const fortunes = [{"id":"daikichi-1","rank":"大吉","message":"新しい年に、うれしい出会いの予感。","advice":"水素は活性酸素を除去し病気になりづらい身体づくりのサポートをしてくれます。"},{"id":"daikichi-2","rank":"大吉","message":"笑顔が福を呼ぶ、晴れやかな一日。","advice":"私たちが「水素ガス」と呼ぶものは、主に水素原子が2つ結びついた分子「H₂」です。"},{"id":"daikichi-3","rank":"大吉","message":"今年の主役は、あなたの一歩。","advice":"レプトンガスは、healでご案内している水素と酸素の混合ガスです。鼻カニューラを使って吸入します。"},{"id":"daikichi-4","rank":"大吉","message":"小さな挑戦が、大きな喜びに。","advice":"水素は無色・無臭の気体。香りがないからこそ、音楽を聴きながらくつろぐ時間にもなじみます。"},{"id":"daikichi-5","rank":"大吉","message":"追い風に乗って、心も軽やかに。","advice":"「水素水」は水に水素分子を溶かしたもの。一方、水素ガス吸入は気体を吸う方法です。"},{"id":"daikichi-6","rank":"大吉","message":"おめでたい一年の幕開けです。","advice":"水素は宇宙で最も多く存在する元素。星々を形づくる重要な材料でもあります。"},{"id":"kichi-1","rank":"吉","message":"日常の中に、うれしい発見が。","advice":"水の化学式は「H₂O」。水素2つと酸素1つが結びついた分子です。"},{"id":"kichi-2","rank":"吉","message":"良いご縁を、大切に育てる一年。","advice":"水素ガスは空気よりもずっと軽い気体。その性質は、気体を扱うときの安全対策にも関係します。"},{"id":"kichi-3","rank":"吉","message":"ゆっくり進むほど、景色が見える。","advice":"レプトンガスの「水素＋酸素」という組み合わせは、水素だけのガスとは異なります。機器ごとの仕様確認が大切です。"},{"id":"kichi-4","rank":"吉","message":"いつもの道にも、小さな福が。","advice":"水素はエネルギー分野でも注目される元素。燃料電池など、さまざまな技術に使われています。"},{"id":"kichi-5","rank":"吉","message":"今ある幸せに目を向けて。","advice":"水素分子は「H₂」、酸素分子は「O₂」。数字の2は、原子2つでひとつの分子になっていることを示します。"},{"id":"kichi-6","rank":"吉","message":"心の余白が、新しい運を呼びます。","advice":"水素を含む商品や機器でも、発生量・濃度・使用方法は同じとは限りません。表示を確かめるのがポイントです。"},{"id":"chukichi-1","rank":"中吉","message":"積み重ねが、実を結びそう。","advice":"「高濃度水素」という言葉だけでは、実際の水素量までは分かりません。濃度と流量は別の指標です。"},{"id":"chukichi-2","rank":"中吉","message":"今日は焦らず、自分のペースで。","advice":"レプトンガスは、healで取り扱う水素と酸素の混合ガス。詳しい機器情報はスタッフにお尋ねください。"},{"id":"chukichi-3","rank":"中吉","message":"良い知らせは、案外近くに。","advice":"水素は地球の水や生き物を構成する物質にも含まれています。身近な元素のひとつです。"},{"id":"chukichi-4","rank":"中吉","message":"迷ったときこそ、丁寧な一歩を。","advice":"気体の「流量」は、一定時間にどれだけ流れるかを示す数値。一般的にmL/分などで表示されます。"},{"id":"chukichi-5","rank":"中吉","message":"楽しい予定をひとつ増やしてみて。","advice":"水素の学術研究は進められていますが、研究結果と個人への健康効果は分けて考える必要があります。"},{"id":"chukichi-6","rank":"中吉","message":"新しい習慣が、良いきっかけに。","advice":"レプトンガスの吸入では鼻カニューラを使用します。体験前にご不安な点があればスタッフへご相談ください。"},{"id":"shokichi-1","rank":"小吉","message":"小さな一歩が、明日の福に。","advice":"水素の元素記号は「H」。英語の「Hydrogen」に由来します。"},{"id":"shokichi-2","rank":"小吉","message":"何気ない時間に、うれしい予感。","advice":"水素と酸素はどちらも無色の気体。見た目だけで成分や量を判断することはできません。"},{"id":"shokichi-3","rank":"小吉","message":"今日のひと休みが、明日の元気に。","advice":"水素ガスと酸素ガスを世界初黄金比で混ぜたものがレプトンガス。healでの取り扱い内容はスタッフがご案内します。"},{"id":"shokichi-4","rank":"小吉","message":"心を整える時間を、忘れずに。","advice":"水素分子H₂はとても小さな分子として知られています。身近な化学の話題にも登場します。"},{"id":"shokichi-5","rank":"小吉","message":"一つの親切が、笑顔につながる。","advice":"水素関連機器は「水素発生量」と「混合ガスの総流量」を区別して比較すると分かりやすくなります。"},{"id":"shokichi-6","rank":"小吉","message":"見逃していた幸せを見つける日。","advice":"水素吸入は医療行為としての効果が一律に保証されるものではありません。"},{"id":"suekichi-1","rank":"末吉","message":"ゆっくり進んで、春を待ちましょう。","advice":"水素は、宇宙に広く存在する元素。遠い星も身近な水も、化学でつながっています。"},{"id":"suekichi-2","rank":"末吉","message":"穏やかな歩みが、後の力に。","advice":"レプトンガスとは、healでご案内している水素と酸素の混合ガスのことです。"},{"id":"suekichi-3","rank":"末吉","message":"今日は準備の日。楽しみはこれから。","advice":"水素ガスは無臭なので、においだけで漏れや濃度を判断することはできません。機器の適切な管理が大切です。"},{"id":"suekichi-4","rank":"末吉","message":"心配しすぎず、気持ちをほどいて。","advice":"水素分子の式「H₂」は、化学の基本のひとつ。「H」ひとつの原子とは区別されます。"},{"id":"suekichi-5","rank":"末吉","message":"小さな楽しみを、毎日ひとつ。","advice":"水素水と水素ガスは、どちらも「水素」という言葉を使いますが、利用方法は異なります。"},{"id":"suekichi-6","rank":"末吉","message":"良い流れを迎えるための、準備期間。","advice":"気体の発生量や流量は、機器の型式や設定で異なります。具体的な数字は仕様表を確認しましょう。"},{"id":"kyo-1","rank":"凶","message":"今日は少し慎重に、でも前向きに。","advice":"水素は身近な元素ですが、健康への働きについては研究段階の内容もあります。断定的な情報に注意しましょう。"},{"id":"kyo-2","rank":"凶","message":"深呼吸して、次の一歩を考えよう。","advice":"「水素」と「酸素」は別の元素。水の中では結びついてH₂Oという分子をつくります。"},{"id":"kyo-3","rank":"凶","message":"急がば回れ。ゆっくりで大丈夫。","advice":"ゴッドクリーナーによるデトックスを行う事で身体への負担を軽減できます。"},{"id":"kyo-4","rank":"凶","message":"まずは自分をいたわる日に。","advice":"水素は非常に燃えやすい気体のため、取り扱いには安全管理が欠かせません。"},{"id":"kyo-5","rank":"凶","message":"つまずきは、次へのヒント。","advice":"「cc/分」と「mL/分」は、同じ体積を表す単位です。1ccは1mLに相当します。"},{"id":"kyo-6","rank":"凶","message":"運勢はひと休み。笑顔は忘れずに。","advice":"水素に関する話題はたくさんありますが、科学的に確かめられたことと期待されることを分けるのが大切です。"}];
   const legacyFortuneIds = {"daikichi":"daikichi-1","kichi":"kichi-1","chukichi":"chukichi-1","shokichi":"shokichi-1","suekichi":"suekichi-1","kyo":"kyo-1"};
   const lastVariantByRank = new Map();
   const resultBefore = document.getElementById('fortune-before');
   const resultAfter = document.getElementById('fortune-after');
   const status = document.getElementById('share-status');
+  const kyoPanel = document.getElementById('kyo-knot-panel');
+  const kyoScene = document.getElementById('kyo-tie-scene');
+  const tieKyoButton = document.getElementById('tie-kyo');
   let current = null;
+  function syncKyoPanel(f){
+    if(!kyoPanel) return;
+    const isKyo = !!f && f.rank==='凶';
+    kyoPanel.hidden = !isKyo;
+    if(!isKyo){ kyoScene.hidden = true; return; }
+    kyoScene.hidden = true;
+  }
   function renderFortune(f) {
     current = f;
     document.getElementById('fortune-rank').textContent = f.rank;
     document.getElementById('fortune-message').textContent = f.message;
     document.getElementById('fortune-advice').textContent = f.advice;
+    updateOmamori(f);
+    syncKyoPanel(f);
     resultBefore.hidden = true;
     resultAfter.hidden = false;
     status.textContent = '';
@@ -490,14 +574,86 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
     const choices = fortunes.filter(f => f.rank===rank && f.id!==previous);
     const next = choices[randomInt(choices.length)];
     lastVariantByRank.set(rank,next.id);
-    renderFortune(next);
+    animateFortune(next);
     window.history.replaceState(null,'',fortuneUrl(next));
   });
   document.getElementById('redraw-fortune').addEventListener('click', () => {
-    resultAfter.hidden = true; resultBefore.hidden = false; current = null;
+    resultAfter.hidden = true; resultBefore.hidden = false; current = null; syncKyoPanel(null);
     const url = new URL(location.href); url.searchParams.delete('omikuji'); url.hash = 'omikuji';
     window.history.replaceState(null,'',url.toString());
     document.getElementById('draw-fortune').focus();
+  });
+  const fortuneStage = document.querySelector('.fortune-stage');
+  const omamoriCopyByRank = {
+    '大吉':'晴れやかな追い風が吹く一年。明るい気持ちで前へ進めそうです。',
+    '吉':'今ある良い流れを大切に。穏やかな福を育てるお守りです。',
+    '中吉':'無理をせず、整えるほどに運が味方してくれそうです。',
+    '小吉':'小さな喜びを重ねる一年へ。日々を丁寧に過ごすお守りです。',
+    '末吉':'これから運を育てるとき。焦らず一歩ずつ進むためのお守りです。',
+    '凶':'気持ちを切り替えることも開運のひとつ。やさしく背中を押すお守りです。'
+  };
+  function escapeXml(str){return String(str).replace(/[<>&"']/g, m => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[m]));}
+  function wrapLines(str, limit){
+    const chars=[...String(str)]; const lines=[]; let buf='';
+    chars.forEach(ch=>{ if(ch==='
+'){ if(buf) lines.push(buf); buf=''; return;} if((buf+ch).length>limit){ lines.push(buf); buf=ch; } else { buf+=ch; } });
+    if(buf) lines.push(buf); return lines.slice(0,4);
+  }
+  function updateOmamori(f){
+    const card=document.getElementById('omamori-card');
+    document.getElementById('omamori-rank').textContent=f.rank;
+    document.getElementById('omamori-line').textContent=f.message;
+    document.getElementById('omamori-copy').textContent=omamoriCopyByRank[f.rank] || '今年の縁起物として、お守りをどうぞ。';
+    card.setAttribute('data-rank', f.rank);
+  }
+  function downloadTextSvg(filename, svg){
+    const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function buildOmamoriSvg(){
+    if(!current) return '';
+    const lines = wrapLines(current.message, 9);
+    const t = lines.map((line,i)=>`<text x="160" y="${230+i*34}" text-anchor="middle" font-family="serif" font-size="24" font-weight="700" fill="#5d231c">${escapeXml(line)}</text>`).join('');
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 320 450"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f9e4ab"/><stop offset=".55" stop-color="#dca743"/><stop offset="1" stop-color="#b57a24"/></linearGradient></defs><rect width="320" height="450" rx="34" fill="url(#g)" stroke="#9d6f2a" stroke-width="6"/><rect x="14" y="14" width="292" height="422" rx="24" fill="none" stroke="rgba(118,75,24,.45)"/><rect x="122" y="0" width="76" height="38" rx="14" fill="#efd08d" stroke="#b47d2a" stroke-width="3"/><text x="160" y="34" text-anchor="middle" font-family="serif" font-size="24" fill="#b0373e">❀</text><text x="160" y="88" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" letter-spacing="4" fill="#5d231c">開運御守</text><text x="160" y="176" text-anchor="middle" font-family="serif" font-size="78" font-weight="900" fill="#9f1e2e">${escapeXml(current.rank)}</text>${t}<text x="160" y="410" text-anchor="middle" font-family="sans-serif" font-size="15" letter-spacing="3" fill="#5d231c">HYDROGEN SALON HEAL</text></svg>`;
+  }
+  document.getElementById('download-omamori').addEventListener('click', ()=>{
+    if(!current) return; downloadTextSvg(`heal_omamori_${current.rank}.svg`, buildOmamoriSvg());
+    status.textContent='お守り画像を保存しました。';
+  });
+  if(tieKyoButton){
+    tieKyoButton.addEventListener('click', ()=>{
+      if(!current || current.rank!=='凶') return;
+      kyoScene.hidden = false;
+      status.textContent='凶を結びました。気持ちを切り替えて、穏やかな一年をお過ごしください。';
+    });
+  }
+  function animateFortune(next){
+    if(!fortuneStage){ renderFortune(next); return; }
+    fortuneStage.classList.add('animating');
+    setTimeout(()=>{ renderFortune(next); fortuneStage.classList.remove('animating'); }, 900);
+  }
+  const emaInput=document.getElementById('ema-input');
+  const emaText=document.getElementById('ema-board-text');
+  const emaStatus=document.getElementById('ema-status');
+  function updateEma(text){
+    const safe=(text && text.trim()) ? text.trim() : '笑顔で穏やかな一年になりますように';
+    emaText.textContent=safe; return safe;
+  }
+  document.getElementById('make-ema').addEventListener('click',()=>{
+    const txt=updateEma(emaInput.value);
+    emaStatus.textContent='絵馬ができました。願いごとを込めて飾ってみてください。';
+  });
+  function buildEmaSvg(text){
+    const safe=updateEma(text); const lines=wrapLines(safe, 13);
+    const body = lines.map((line,i)=>`<text x="200" y="${170+i*44}" text-anchor="middle" font-family="serif" font-size="30" font-weight="700" fill="#5d281e">${escapeXml(line)}</text>`).join('');
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="960" viewBox="0 0 400 480"><defs><linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f0d49a"/><stop offset="1" stop-color="#d9a654"/></linearGradient></defs><rect x="10" y="22" width="380" height="448" rx="24" fill="url(#wood)" stroke="#9b6f2e" stroke-width="8"/><rect x="155" y="2" width="90" height="30" rx="14" fill="#edd39b" stroke="#9b6f2e" stroke-width="3"/><text x="200" y="76" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#5d281e">新春祈願</text>${body}<text x="200" y="438" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="3" fill="#5d281e">水素サロン HEAL</text></svg>`;
+  }
+  document.getElementById('download-ema').addEventListener('click',()=>{
+    const txt=updateEma(emaInput.value);
+    downloadTextSvg('heal_newyear_ema.svg', buildEmaSvg(txt));
+    emaStatus.textContent='絵馬画像を保存しました。';
   });
   async function copyUrl() {
     if (!current) return;
@@ -530,7 +686,7 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
   const resolvedId = legacyFortuneIds[fromLink] || fromLink;
   const linked = fortunes.find(f => f.id===resolvedId);
   if (linked) { renderFortune(linked); lastVariantByRank.set(linked.rank, linked.id); }
-
+  updateEma('');
 
 })();
 </script>
