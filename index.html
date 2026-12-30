@@ -262,6 +262,13 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 .music-section .music-inner{align-items:center}
 .music-section .music-description a{color:#a92838;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:740px){.youtube-music{width:100%;flex:auto}}
+
+/* お客様提供の新春動画 */
+.local-newyear-music{width:min(100%,330px);flex:0 1 330px;margin:auto;border:3px solid #ecc78d;border-radius:14px;overflow:hidden;box-shadow:0 14px 28px rgba(130,65,48,.13);background:#fff6e6}
+.local-newyear-music video{display:block;width:100%;height:auto;max-height:500px;object-fit:contain;background:#170c0e}
+.enable-newyear-audio{display:inline-block;margin-top:22px;padding:13px 24px;border:1px solid #c5995f;border-radius:999px;background:linear-gradient(135deg,#cf494c,#ad2939);color:white;font-weight:700;font-size:15px;cursor:pointer}
+.newyear-audio-status{font-size:13px;color:#84584a;margin-top:10px}
+@media(max-width:740px){.local-newyear-music{width:min(100%,320px);flex:initial}}
 </style>
 <meta content="水素サロン healより新年のご挨拶。お正月の和風BGMと、結果を共有できる新春おみくじをお楽しみください。" name="description"/></head>
 <body>
@@ -340,14 +347,12 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
     <div>
       <p class="section-label">NEW YEAR SOUNDS</p>
       <h2 class="section-title">お正月の <strong class="gold-text">調べ</strong></h2>
-      <p class="music-description">お正月の音楽とともに、新年のひとときをお楽しみください。<br>※音声付き自動再生が制限される場合は、再生ボタンを押してください。</p>
-      
+      <p class="music-description">お正月の音楽とともに、新年のひとときをお楽しみください。</p>
+      <button id="enable-newyear-audio" class="enable-newyear-audio" type="button">♪ 音を出して再生</button>
+      <p id="newyear-audio-status" class="newyear-audio-status" role="status">音が出ない場合は、こちらのボタンを押してください。</p>
     </div>
-    <div class="youtube-music">
-      <iframe src="https://www.youtube.com/embed/5llHeR2TpYI?autoplay=1&amp;mute=0&amp;playsinline=1&amp;rel=0"
-       title="お正月BGM（YouTube）" loading="eager"
-       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-       referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="local-newyear-music">
+      <video id="newyear-video" src="line_oa_chat_261230_135951.mp4" autoplay playsinline loop controls preload="auto" aria-label="新春の音楽動画"></video>
     </div>
   </div>
 </section>
@@ -444,5 +449,30 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 
 
 })();
-</script></body>
+</script>
+<script>
+(function(){
+ const video=document.getElementById('newyear-video');
+ const button=document.getElementById('enable-newyear-audio');
+ const status=document.getElementById('newyear-audio-status');
+ if(!video||!button) return;
+ async function start(){
+   try {video.muted=false;await video.play();button.textContent='♪ 音を消す';status.textContent='BGMを再生中です。';}
+   catch(e){
+     video.muted=true;
+     try{await video.play();status.textContent='ブラウザの制限により無音で再生しています。ボタンを押すと音が出ます。';}
+     catch(x){status.textContent='再生ボタンを押すと音楽が流れます。';}
+   }
+ }
+ button.addEventListener('click',async function(){
+   if(video.paused){video.muted=false;try{await video.play();}catch(e){status.textContent='動画の再生ができませんでした。';return;}}
+   else video.muted=!video.muted;
+   const audible=!video.muted;
+   button.textContent=audible?'♪ 音を消す':'♪ 音を出して再生';
+   status.textContent=audible?'BGMを再生中です。':'無音で再生中です。';
+ });
+ start();
+})();
+</script>
+</body>
 </html>
