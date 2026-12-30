@@ -595,8 +595,7 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
   function escapeXml(str){return String(str).replace(/[<>&"']/g, m => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[m]));}
   function wrapLines(str, limit){
     const chars=[...String(str)]; const lines=[]; let buf='';
-    chars.forEach(ch=>{ if(ch==='
-'){ if(buf) lines.push(buf); buf=''; return;} if((buf+ch).length>limit){ lines.push(buf); buf=ch; } else { buf+=ch; } });
+    chars.forEach(ch=>{ if(ch==='\n'){ if(buf) lines.push(buf); buf=''; return;} if((buf+ch).length>limit){ lines.push(buf); buf=ch; } else { buf+=ch; } });
     if(buf) lines.push(buf); return lines.slice(0,4);
   }
   function updateOmamori(f){
