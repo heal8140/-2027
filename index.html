@@ -418,6 +418,26 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 @media(max-width:860px){.omamori-grid,.ema-stage{grid-template-columns:1fr}.omamori-copy{text-align:center;max-width:none}.omamori-copy h3{font-size:36px}.omamori-card{transform:none;width:254px;min-height:372px}.ema-preview-wrap{order:-1}.ema-preview-wrap h3{font-size:28px}}
 @media(max-width:620px){.omamori-panel{padding:26px 18px}.omamori-copy h3{font-size:30px}.omamori-copy p{font-size:15px}.ema-preview-wrap h3{font-size:24px}.ema-board-text{font-size:24px}}
 
+
+/* v19: high-resolution original transparent artwork with dynamic text overlays */
+.omamori-card,.ema-board{border:0!important;border-radius:0!important;background:none!important;padding:0!important;min-height:0!important;overflow:visible!important;box-shadow:none!important;transform:none!important;display:block!important;height:auto!important;position:relative!important;isolation:isolate}
+.omamori-card:before,.omamori-card:after,.ema-board:before,.ema-board:after{content:none!important;display:none!important}
+.omamori-card{width:min(100%,320px)!important;aspect-ratio:1086 / 1448;margin:0 auto}
+.ema-board{width:min(100%,420px)!important;aspect-ratio:1145 / 1374;margin:0 auto}
+.omamori-base-art,.ema-base-art{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:0;filter:drop-shadow(0 17px 18px rgba(92,51,26,.15))}
+.omamori-art-text,.ema-art-text{position:absolute;inset:0;pointer-events:none;z-index:1;color:#713221;font-family:'Noto Serif JP','Yu Mincho',serif}
+.omamori-title,.omamori-rank,.omamori-line,.omamori-brand,.ema-board-title,.ema-board-text,.ema-board-footer{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;margin:0!important;padding:0!important;display:block!important;width:75%!important;max-width:none!important;min-height:0!important;text-align:center!important;letter-spacing:normal;white-space:normal;word-break:normal;overflow-wrap:anywhere}
+.omamori-title{top:37%;font-weight:800!important;font-size:clamp(11px,1.4vw,15px)!important;letter-spacing:.13em!important;color:#884326!important}
+.omamori-rank{top:46%;font:900 clamp(42px,5.4vw,74px)/1.2 'Noto Serif JP','Yu Mincho',serif!important;letter-spacing:.06em!important;color:#a32937!important;text-shadow:0 2px 1px rgba(255,248,228,.5)!important}
+.omamori-line{top:60%;font:700 clamp(13px,1.7vw,21px)/1.75 'Noto Serif JP','Yu Mincho',serif!important;color:#5d2924!important;width:65%!important}
+.omamori-brand{top:79%;font-size:clamp(10px,1.1vw,13px)!important;letter-spacing:.12em!important;color:#824d31!important}
+.ema-board-title{top:43%;font-weight:900!important;font-size:clamp(11px,1.2vw,16px)!important;letter-spacing:.2em!important;color:#86402c!important}
+.ema-board-text{top:55%;font:800 clamp(17px,2.15vw,26px)/1.85 'Noto Serif JP','Yu Mincho',serif!important;color:#693024!important;width:70%!important;white-space:pre-wrap!important}
+.ema-board-footer{top:83%;font-size:clamp(10px,1.1vw,14px)!important;letter-spacing:.15em!important;color:#78442c!important}
+.ema-preview-wrap{display:flex;flex-direction:column;align-items:center}
+.ema-preview-wrap h3{align-self:stretch}
+@media(max-width:860px){.omamori-card{width:min(100%,310px)!important}.ema-board{width:min(100%,390px)!important}.omamori-title{font-size:13px!important}.omamori-rank{font-size:64px!important}.omamori-line{font-size:18px!important}.omamori-brand{font-size:12px!important}.ema-board-title{font-size:14px!important}.ema-board-text{font-size:23px!important}.ema-board-footer{font-size:12px!important}}
+@media(max-width:420px){.omamori-card{width:min(100%,270px)!important}.ema-board{width:min(100%,320px)!important}.omamori-rank{font-size:56px!important}.omamori-line{font-size:15px!important}.ema-board-text{font-size:19px!important}}
 </style>
 <meta content="水素サロン healより新年のご挨拶。お正月の和風BGMと、結果を共有できる新春おみくじをお楽しみください。" name="description"/></head>
 <body>
@@ -486,12 +506,14 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 <div class="fortune-slip"><div class="fortune-slip-inner"><span class="fortune-mini">水素サロン heal</span><span class="fortune-rank" id="fortune-rank">大吉</span><p class="fortune-message" id="fortune-message"></p><div aria-hidden="true" class="fortune-ornament">✿ ─── ✿</div><p class="fortune-fact-label">今日の水素・レプトン豆知識</p><p class="fortune-advice" id="fortune-advice"></p></div></div>
 <div class="omamori-panel">
   <div class="omamori-grid">
-    <div class="omamori-card" data-rank="大吉" id="omamori-card">
-      <span aria-hidden="true" class="omamori-knot">❀</span>
-      <span class="omamori-title">開運御守</span>
-      <span class="omamori-rank" id="omamori-rank">大吉</span>
-      <span class="omamori-line" id="omamori-line">福を呼び込む一年に。</span>
-      <span class="omamori-brand">hydrogen salon heal</span>
+    <div class="omamori-card" data-rank="大吉" id="omamori-card" role="img" aria-label="2027年の開運お守り">
+      <img src="images/omamori_newyear.png" alt="" class="omamori-base-art" id="omamori-base-art" loading="lazy">
+      <div class="omamori-art-text">
+        <span class="omamori-title">二〇二七年　開運御守</span>
+        <span class="omamori-rank" id="omamori-rank">大吉</span>
+        <span class="omamori-line" id="omamori-line">福を呼び込む一年に。</span>
+        <span class="omamori-brand">水素サロン heal</span>
+      </div>
     </div>
     <div class="omamori-copy">
       <h3>デジタル開運お守り</h3>
@@ -537,15 +559,16 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
   </div>
   <div class="ema-preview-wrap">
     <h3>今年のデジタル絵馬</h3>
-    <div class="ema-board" id="ema-board">
-      <div class="ema-board-glow" aria-hidden="true"></div>
-      <div class="ema-plum left" aria-hidden="true"></div>
-      <div class="ema-plum right" aria-hidden="true"></div>
-      <div class="ema-board-title">新春祈願</div>
-      <div class="ema-board-text" id="ema-board-text">笑顔で穏やかな一年になりますように</div>
-      <div class="ema-board-footer">水素サロン heal</div>
+    <div class="ema-board" id="ema-board" role="img" aria-label="2027年の願いごと絵馬">
+      <img src="images/ema_newyear.png" alt="" class="ema-base-art" id="ema-base-art" loading="lazy">
+      <div class="ema-art-text">
+        <span class="ema-board-title">二〇二七年　新春祈願</span>
+        <span class="ema-board-text" id="ema-board-text">笑顔で穏やかな一年になりますように</span>
+        <span class="ema-board-footer">水素サロン heal</span>
+      </div>
     </div>
   </div>
+</div>
 </div>
 </div>
 </section>
@@ -645,21 +668,64 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
     document.getElementById('omamori-copy').textContent=omamoriCopyByRank[f.rank] || '今年の縁起物として、お守りをどうぞ。';
     card.setAttribute('data-rank', f.rank);
   }
-  function downloadTextSvg(filename, svg){
-    const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  // Export the exact transparent artwork shown onscreen with the matching personalized text.
+  function loadArtImage(id) {
+    const img=document.getElementById(id);
+    if(img.complete && img.naturalWidth) return Promise.resolve(img);
+    return new Promise((resolve,reject)=>{
+      img.addEventListener('load',()=>resolve(img),{once:true});
+      img.addEventListener('error',()=>reject(new Error('画像の読込に失敗しました。')),{once:true});
+    });
   }
-  function buildOmamoriSvg(){
-    if(!current) return '';
-    const lines = wrapLines(current.message, 10);
-    const t = lines.map((line,i)=>`<text x="180" y="${286+i*40}" text-anchor="middle" font-family="serif" font-size="28" font-weight="700" fill="#5d231c">${escapeXml(line)}</text>`).join('');
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1020" viewBox="0 0 360 510"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5cf"/><stop offset=".26" stop-color="#f5d177"/><stop offset=".58" stop-color="#e8ba54"/><stop offset="1" stop-color="#b5721f"/></linearGradient><radialGradient id="glow" cx="30%" cy="18%" r="55%"><stop offset="0" stop-color="rgba(255,247,202,.9)"/><stop offset="1" stop-color="rgba(255,247,202,0)"/></radialGradient></defs><rect width="360" height="510" rx="42" fill="url(#g)" stroke="#9f6b1f" stroke-width="8"/><rect x="18" y="18" width="324" height="474" rx="30" fill="url(#glow)" opacity=".7"/><rect x="18" y="18" width="324" height="474" rx="30" fill="none" stroke="rgba(130,77,23,.46)" stroke-width="2"/><rect x="132" y="0" width="96" height="46" rx="18" fill="#f3deb1" stroke="#b47d2a" stroke-width="3"/><text x="180" y="34" text-anchor="middle" font-family="serif" font-size="26" fill="#c14e57">❀</text><text x="180" y="108" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="800" letter-spacing="5" fill="#8b3c2d">開運御守</text><text x="180" y="210" text-anchor="middle" font-family="serif" font-size="96" font-weight="900" fill="#8f2431">${escapeXml(current.rank)}</text>${t}<text x="180" y="466" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="4" fill="#6c392c">HYDROGEN SALON HEAL</text><g opacity=".68"><path d="M60 118c12-24 30-34 52-30" fill="none" stroke="#8f5a31" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="118" r="5" fill="#c94e58"/><circle cx="76" cy="106" r="5" fill="#fff1e4" stroke="#c94e58" stroke-width="2"/><circle cx="92" cy="98" r="5" fill="#c94e58"/><circle cx="108" cy="91" r="5" fill="#fff1e4" stroke="#c94e58" stroke-width="2"/><path d="M244 366c18 8 34 21 52 44" fill="none" stroke="#8f5a31" stroke-width="3" stroke-linecap="round"/><circle cx="256" cy="372" r="5" fill="#c94e58"/><circle cx="278" cy="386" r="5" fill="#fff1e4" stroke="#c94e58" stroke-width="2"/><circle cx="298" cy="400" r="5" fill="#c94e58"/></g></svg>`;
+  function wrapCanvasText(ctx, text, maxWidth, maxLines){
+    const lines=[];
+    String(text).split('\n').forEach(part=>{
+      let line='';
+      for(const char of part){
+        if(line && ctx.measureText(line+char).width>maxWidth){lines.push(line);line=char;}
+        else line+=char;
+      }
+      if(line)lines.push(line);
+      else if(part==='')lines.push('');
+    });
+    return lines.slice(0,maxLines);
   }
-  document.getElementById('download-omamori').addEventListener('click', ()=>{
-    if(!current) return; downloadTextSvg(`heal_omamori_${current.rank}.svg`, buildOmamoriSvg());
-    status.textContent='お守り画像を保存しました。';
+  function drawCanvasText(ctx, value, x, top, width, size, lineHeight, weight, color, maxLines=5){
+    ctx.fillStyle=color; ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.font=`${weight} ${size}px "Noto Serif JP", "Yu Mincho", serif`;
+    const lines=wrapCanvasText(ctx,value,width,maxLines);
+    for(let i=0;i<lines.length;i++)ctx.fillText(lines[i],x,top+i*lineHeight);
+  }
+  async function downloadArtwork(type){
+    const isOm=type==='omamori';
+    const art=await loadArtImage(isOm?'omamori-base-art':'ema-base-art');
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const cv=document.createElement('canvas'); cv.width=art.naturalWidth;cv.height=art.naturalHeight;
+    const ctx=cv.getContext('2d');ctx.drawImage(art,0,0);
+    const w=cv.width,h=cv.height;
+    if(isOm){
+      if(!current)return;
+      drawCanvasText(ctx,'二〇二七年　開運御守',w*.5,h*.37,w*.75,43,50,'800','#884326',1);
+      drawCanvasText(ctx,current.rank,w*.5,h*.46,w*.75,128,145,'900','#a32937',1);
+      drawCanvasText(ctx,current.message,w*.5,h*.60,w*.65,57,90,'700','#5d2924',3);
+      drawCanvasText(ctx,'水素サロン heal',w*.5,h*.79,w*.75,37,45,'700','#824d31',1);
+    }else{
+      const safe=updateEma(emaInput.value);
+      drawCanvasText(ctx,'二〇二七年　新春祈願',w*.5,h*.43,w*.75,44,50,'900','#86402c',1);
+      drawCanvasText(ctx,safe,w*.5,h*.55,w*.70,66,90,'800','#693024',4);
+      drawCanvasText(ctx,'水素サロン heal',w*.5,h*.83,w*.75,38,48,'700','#78442c',1);
+    }
+    const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/png'));
+    if(!blob)throw new Error('画像を書き出せませんでした。');
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');
+    a.href=url;a.download=isOm?`heal_開運お守り_${current.rank}.png`:'heal_願いごと絵馬.png';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  document.getElementById('download-omamori').addEventListener('click',async()=>{
+    if(!current)return;
+    try{await downloadArtwork('omamori');status.textContent='お守りをPNG画像で保存しました。';}
+    catch(e){status.textContent='画像の保存に失敗しました。ページを再読み込みしてお試しください。';}
   });
   if(tieKyoButton){
     tieKyoButton.addEventListener('click', ()=>{
@@ -684,15 +750,10 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
     const txt=updateEma(emaInput.value);
     emaStatus.textContent='絵馬ができました。願いごとを込めて飾ってみてください。';
   });
-  function buildEmaSvg(text){
-    const safe=updateEma(text); const lines=wrapLines(safe, 12);
-    const body = lines.map((line,i)=>`<text x="240" y="${210+i*52}" text-anchor="middle" font-family="serif" font-size="34" font-weight="800" fill="#61261f">${escapeXml(line)}</text>`).join('');
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1160" viewBox="0 0 480 580"><defs><linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6dfab"/><stop offset=".5" stop-color="#ebc46d"/><stop offset="1" stop-color="#d49938"/></linearGradient></defs><rect x="20" y="30" width="440" height="530" rx="32" fill="url(#wood)" stroke="#9e6b23" stroke-width="8"/><rect x="36" y="46" width="408" height="498" rx="24" fill="none" stroke="rgba(127,82,23,.42)" stroke-width="2"/><rect x="186" y="6" width="108" height="38" rx="16" fill="#f0d59b" stroke="#9e6b23" stroke-width="3"/><text x="240" y="94" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" letter-spacing="5" fill="#7f3f2e">新春祈願</text>${body}<text x="240" y="520" text-anchor="middle" font-family="sans-serif" font-size="18" letter-spacing="4" fill="#6c392c">水素サロン HEAL</text><text x="400" y="110" text-anchor="middle" font-family="serif" font-size="54" font-weight="900" fill="#b53e48" opacity=".12">願</text><g opacity=".78"><circle cx="84" cy="108" r="10" fill="#c94e58"/><circle cx="102" cy="92" r="10" fill="#fff1e4" stroke="#c94e58" stroke-width="3"/><circle cx="120" cy="108" r="10" fill="#c94e58"/><circle cx="102" cy="124" r="10" fill="#fff1e4" stroke="#c94e58" stroke-width="3"/><circle cx="102" cy="108" r="6" fill="#ffd47d"/><path d="M94 126c-10 10-22 24-30 42" fill="none" stroke="#8f5a31" stroke-width="3" stroke-linecap="round"/><circle cx="356" cy="430" r="10" fill="#fff1e4" stroke="#d6b67b" stroke-width="3"/><circle cx="374" cy="414" r="10" fill="#d6b67b"/><circle cx="392" cy="430" r="10" fill="#fff1e4" stroke="#d6b67b" stroke-width="3"/><circle cx="374" cy="446" r="10" fill="#d6b67b"/><circle cx="374" cy="430" r="6" fill="#ffd47d"/></g></svg>`;
-  }
-  document.getElementById('download-ema').addEventListener('click',()=>{
-    const txt=updateEma(emaInput.value);
-    downloadTextSvg('heal_newyear_ema.svg', buildEmaSvg(txt));
-    emaStatus.textContent='絵馬画像を保存しました。';
+  emaInput.addEventListener('input',()=>{updateEma(emaInput.value);emaStatus.textContent='入力した願いごとが絵馬に反映されます。';});
+  document.getElementById('download-ema').addEventListener('click',async()=>{
+    try{await downloadArtwork('ema');emaStatus.textContent='絵馬をPNG画像で保存しました。';}
+    catch(e){emaStatus.textContent='画像の保存に失敗しました。ページを再読み込みしてお試しください。';}
   });
   async function copyUrl() {
     if (!current) return;
