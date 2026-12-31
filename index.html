@@ -419,55 +419,40 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 @media(max-width:620px){.omamori-panel{padding:26px 18px}.omamori-copy h3{font-size:30px}.omamori-copy p{font-size:15px}.ema-preview-wrap h3{font-size:24px}.ema-board-text{font-size:24px}}
 
 
-/* v19: high-resolution original transparent artwork with dynamic text overlays */
-.omamori-card,.ema-board{border:0!important;border-radius:0!important;background:none!important;padding:0!important;min-height:0!important;overflow:visible!important;box-shadow:none!important;transform:none!important;display:block!important;height:auto!important;position:relative!important;isolation:isolate}
+/* v22: image-relative typography and balanced artwork panels */
+.omamori-card,.ema-board{border:0!important;border-radius:0!important;background:none!important;padding:0!important;min-height:0!important;overflow:visible!important;box-shadow:none!important;transform:none!important;display:block!important;height:auto!important;position:relative!important;isolation:isolate;margin:0 auto}
 .omamori-card:before,.omamori-card:after,.ema-board:before,.ema-board:after{content:none!important;display:none!important}
-.omamori-card{width:min(100%,320px)!important;aspect-ratio:1086 / 1448;margin:0 auto}
-.ema-board{width:min(100%,420px)!important;aspect-ratio:1145 / 1374;margin:0 auto}
-.omamori-base-art,.ema-base-art{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:0;filter:drop-shadow(0 17px 18px rgba(92,51,26,.15))}
+.omamori-card{width:min(100%,340px)!important;aspect-ratio:1086 / 1448}
+.ema-board{width:min(100%,360px)!important;aspect-ratio:1145 / 1374}
+.omamori-base-art,.ema-base-art{display:block;width:100%;height:auto;object-fit:contain;position:relative;z-index:0;filter:drop-shadow(0 17px 18px rgba(92,51,26,.15))}
 .omamori-art-text,.ema-art-text{position:absolute;inset:0;pointer-events:none;z-index:1;color:#713221;font-family:'Noto Serif JP','Yu Mincho',serif}
-.omamori-title,.omamori-rank,.omamori-line,.omamori-brand,.ema-board-title,.ema-board-text,.ema-board-footer{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;margin:0!important;padding:0!important;display:block!important;width:75%!important;max-width:none!important;min-height:0!important;text-align:center!important;letter-spacing:normal;white-space:normal;word-break:normal;overflow-wrap:anywhere}
-.omamori-title{top:37%;font-weight:800!important;font-size:clamp(11px,1.4vw,15px)!important;letter-spacing:.13em!important;color:#884326!important}
-.omamori-rank{top:46%;font:900 clamp(42px,5.4vw,74px)/1.2 'Noto Serif JP','Yu Mincho',serif!important;letter-spacing:.06em!important;color:#a32937!important;text-shadow:0 2px 1px rgba(255,248,228,.5)!important}
-.omamori-line{top:60%;font:700 clamp(13px,1.7vw,21px)/1.75 'Noto Serif JP','Yu Mincho',serif!important;color:#5d2924!important;width:65%!important}
-.omamori-brand{top:79%;font-size:clamp(10px,1.1vw,13px)!important;letter-spacing:.12em!important;color:#824d31!important}
-.ema-board-title{top:43%;font-weight:900!important;font-size:clamp(11px,1.2vw,16px)!important;letter-spacing:.2em!important;color:#86402c!important}
-.ema-board-text{top:55%;font:800 clamp(17px,2.15vw,26px)/1.85 'Noto Serif JP','Yu Mincho',serif!important;color:#693024!important;width:70%!important;white-space:pre-wrap!important}
-.ema-board-footer{top:83%;font-size:clamp(10px,1.1vw,14px)!important;letter-spacing:.15em!important;color:#78442c!important}
-.ema-preview-wrap{display:flex;flex-direction:column;align-items:center}
-.ema-preview-wrap h3{align-self:stretch}
-@media(max-width:860px){.omamori-card{width:min(100%,310px)!important}.ema-board{width:min(100%,390px)!important}.omamori-title{font-size:13px!important}.omamori-rank{font-size:64px!important}.omamori-line{font-size:18px!important}.omamori-brand{font-size:12px!important}.ema-board-title{font-size:14px!important}.ema-board-text{font-size:23px!important}.ema-board-footer{font-size:12px!important}}
-@media(max-width:420px){.omamori-card{width:min(100%,270px)!important}.ema-board{width:min(100%,320px)!important}.omamori-rank{font-size:56px!important}.omamori-line{font-size:15px!important}.ema-board-text{font-size:19px!important}}
-
-/* v21 alignment refinements */
+.omamori-art-text span,.ema-art-text span{position:absolute;transform:none;margin:0;padding:0;display:block;max-width:none;min-height:0;text-align:center;letter-spacing:normal;white-space:pre;word-break:normal;color:inherit;text-shadow:none}
 .fortune-stage{max-width:900px}
 .omamori-panel{max-width:760px;margin:34px auto 0;padding:30px 30px 26px}
-.omamori-grid{grid-template-columns:minmax(260px,320px) minmax(320px,1fr);gap:40px;align-items:center}
-.omamori-card{width:min(100%,300px)!important}
-.omamori-copy{display:flex;flex-direction:column;justify-content:center;align-self:center;min-width:0}
-.omamori-copy h3{font-size:clamp(34px,3.6vw,42px);line-height:1.22;word-break:keep-all;overflow-wrap:normal}
-.omamori-copy p{font-size:16px;line-height:2;max-width:28ch}
-.fortune-subactions{margin-top:6px}
-.ema-stage{grid-template-columns:minmax(0,1.12fr) minmax(340px,420px);gap:28px;align-items:stretch}
-.ema-form,.ema-preview-wrap{height:100%;display:flex;flex-direction:column}
+.omamori-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.omamori-copy{display:flex;flex-direction:column;justify-content:center;align-self:center;min-width:0;max-width:none}
+.omamori-copy h3{font-size:clamp(23px,2.4vw,32px);line-height:1.35;word-break:normal;overflow-wrap:anywhere}
+.omamori-copy p{font-size:16px;line-height:2;max-width:100%}
+.fortune-subactions{margin-top:12px}
+.ema-stage{grid-template-columns:minmax(0,1.12fr) minmax(0,420px);gap:28px;align-items:stretch}
+.ema-form,.ema-preview-wrap{height:100%;min-width:0;display:flex;flex-direction:column}
 .ema-form .fortune-actions{justify-content:flex-start}
 .ema-preview-wrap{justify-content:center;align-items:center}
-.ema-preview-wrap h3{align-self:stretch;margin-bottom:20px}
-.ema-board{width:min(100%,360px)!important}
+.ema-preview-wrap h3{align-self:stretch;margin-bottom:20px;line-height:1.35;overflow-wrap:anywhere}
 .ema-form textarea{min-height:150px}
-@media(max-width:1100px){
-  .omamori-grid,.ema-stage{grid-template-columns:1fr}
+@media(max-width:860px){
+  .omamori-grid,.ema-stage{grid-template-columns:minmax(0,1fr)}
   .omamori-panel{max-width:620px}
   .omamori-copy,.ema-form,.ema-preview-wrap{text-align:center}
   .omamori-copy p{margin:0 auto}
   .fortune-subactions,.ema-form .fortune-actions{justify-content:center}
   .ema-preview-wrap{order:2}
-  .ema-board{width:min(100%,390px)!important}
 }
 @media(max-width:620px){
   .omamori-panel{padding:24px 16px}
-  .omamori-copy h3{font-size:30px}
+  .omamori-copy h3{font-size:24px}
   .omamori-copy p{font-size:15px}
+  .ema-form,.ema-preview-wrap{padding:22px 16px}
   .ema-preview-wrap h3{font-size:24px}
 }
 
@@ -700,6 +685,7 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
     document.getElementById('omamori-line').textContent=f.message;
     document.getElementById('omamori-copy').textContent=omamoriCopyByRank[f.rank] || '今年の縁起物として、お守りをどうぞ。';
     card.setAttribute('data-rank', f.rank);
+    refreshArtwork('omamori');
   }
   // Export the exact transparent artwork shown onscreen with the matching personalized text.
   function loadArtImage(id) {
@@ -710,44 +696,100 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
       img.addEventListener('error',()=>reject(new Error('画像の読込に失敗しました。')),{once:true});
     });
   }
-  function wrapCanvasText(ctx, text, maxWidth, maxLines){
+  // Shared proportional text regions, measured against the original transparent artwork.
+  // The preview and PNG use identical line breaks, font sizes and placement.
+  const artworkSpecs = {
+    omamori: {width:1086,height:1448,frame:'omamori-card',fields:[
+      {selector:'.omamori-title',text:()=> '二〇二七年　開運御守',x:.30,y:.418,w:.40,h:.050,size:.035,weight:700,color:'#884326',single:true},
+      {selector:'.omamori-rank',text:()=> current ? current.rank : '大吉',x:.31,y:.477,w:.38,h:.110,size:.132,weight:900,color:'#a32937',single:true},
+      {selector:'.omamori-line',text:()=> current ? current.message : '福を呼び込む一年に。',x:.31,y:.594,w:.38,h:.135,size:.039,weight:700,color:'#5d2924'},
+      {selector:'.omamori-brand',text:()=> '水素サロン heal',x:.33,y:.742,w:.34,h:.036,size:.030,weight:700,color:'#824d31',single:true}
+    ]},
+    ema: {width:1145,height:1374,frame:'ema-board',fields:[
+      {selector:'.ema-board-title',text:()=> '二〇二七年　新春祈願',x:.29,y:.430,w:.42,h:.048,size:.039,weight:900,color:'#86402c',single:true},
+      {selector:'.ema-board-text',text:()=> emaWish,x:.185,y:.498,w:.59,h:.199,size:.062,weight:700,color:'#693024'},
+      {selector:'.ema-board-footer',text:()=> '水素サロン heal',x:.33,y:.740,w:.34,h:.038,size:.032,weight:700,color:'#78442c',single:true}
+    ]}
+  };
+  let emaWish='笑顔で穏やかな一年になりますように';
+  const artworkMeasure=document.createElement('canvas').getContext('2d');
+  const artworkFont='"Noto Serif JP", "Yu Mincho", "Noto Serif CJK JP", serif';
+  function wrapArtworkText(ctx,value,width){
     const lines=[];
-    String(text).split('\n').forEach(part=>{
+    for(const part of String(value).split('\n')){
       let line='';
       for(const char of part){
-        if(line && ctx.measureText(line+char).width>maxWidth){lines.push(line);line=char;}
-        else line+=char;
+        if(line && ctx.measureText(line+char).width>width){
+          // Avoid a Japanese comma, full stop or closing bracket alone at the start of a line.
+          if(/[、。，．！？）】」』]/.test(char) && [...line].length>1){
+            const chars=[...line]; const last=chars.pop(); lines.push(chars.join(''));line=last+char;
+          }else{lines.push(line);line=char;}
+        }else{line+=char;}
       }
-      if(line)lines.push(line);
-      else if(part==='')lines.push('');
+      lines.push(line);
+    }
+    return lines;
+  }
+  function layoutArtwork(type){
+    const spec=artworkSpecs[type],w=spec.width,h=spec.height;
+    return spec.fields.map(field=>{
+      const value=String(field.text());
+      // Numerous manual newlines would make the lettering illegibly small. Preserve all wording.
+      const text=value.split('\n').length>5 ? value.replace(/\s*\n\s*/g,' ') : value;
+      let size=Math.floor(w*field.size),lines,lineHeight;
+      for(;size>0;size--){
+        artworkMeasure.font=field.weight+' '+size+'px '+artworkFont;
+        lines=field.single?[text]:wrapArtworkText(artworkMeasure,text,w*field.w*.94);
+        lineHeight=size*1.38;
+        if(lines.length*lineHeight<=h*field.h && lines.every(line=>artworkMeasure.measureText(line).width<=w*field.w*.97))break;
+      }
+      return {...field,size,lines,lineHeight,left:w*field.x,width:w*field.w,top:h*field.y+(h*field.h-lines.length*lineHeight)/2};
     });
-    return lines.slice(0,maxLines);
   }
-  function drawCanvasText(ctx, value, x, top, width, size, lineHeight, weight, color, maxLines=5){
-    ctx.fillStyle=color; ctx.textAlign='center';ctx.textBaseline='top';
-    ctx.font=`${weight} ${size}px "Noto Serif JP", "Yu Mincho", serif`;
-    const lines=wrapCanvasText(ctx,value,width,maxLines);
-    for(let i=0;i<lines.length;i++)ctx.fillText(lines[i],x,top+i*lineHeight);
+  function refreshArtwork(type){
+    const spec=artworkSpecs[type],frame=document.getElementById(spec.frame);
+    const width=frame.getBoundingClientRect().width;
+    if(!width)return;
+    const scale=width/spec.width;
+    for(const item of layoutArtwork(type)){
+      const el=frame.querySelector(item.selector);
+      el.style.left=(item.left/spec.width*100)+'%';
+      el.style.top=(item.top/spec.height*100)+'%';
+      el.style.width=(item.width/spec.width*100)+'%';
+      el.style.fontFamily=artworkFont;
+      el.style.fontWeight=item.weight;
+      el.style.fontSize=(item.size*scale)+'px';
+      el.style.lineHeight=(item.lineHeight*scale)+'px';
+      el.style.color=item.color;
+      el.textContent=item.lines.join('\n');
+    }
   }
+  function refreshArtworks(){refreshArtwork('omamori');refreshArtwork('ema');}
+  if(typeof ResizeObserver!=='undefined'){
+    const artworkObserver=new ResizeObserver(refreshArtworks);
+    for(const spec of Object.values(artworkSpecs))artworkObserver.observe(document.getElementById(spec.frame));
+  }
+  window.addEventListener('resize',refreshArtworks);
+  if(document.fonts && document.fonts.ready)document.fonts.ready.then(refreshArtworks);
   async function downloadArtwork(type){
     const isOm=type==='omamori';
     const art=await loadArtImage(isOm?'omamori-base-art':'ema-base-art');
     if(document.fonts && document.fonts.ready) await document.fonts.ready;
     const cv=document.createElement('canvas'); cv.width=art.naturalWidth;cv.height=art.naturalHeight;
     const ctx=cv.getContext('2d');ctx.drawImage(art,0,0);
-    const w=cv.width,h=cv.height;
-    if(isOm){
-      if(!current)return;
-      drawCanvasText(ctx,'二〇二七年　開運御守',w*.5,h*.37,w*.75,43,50,'800','#884326',1);
-      drawCanvasText(ctx,current.rank,w*.5,h*.46,w*.75,128,145,'900','#a32937',1);
-      drawCanvasText(ctx,current.message,w*.5,h*.60,w*.65,57,90,'700','#5d2924',3);
-      drawCanvasText(ctx,'水素サロン heal',w*.5,h*.79,w*.75,37,45,'700','#824d31',1);
-    }else{
-      const safe=updateEma(emaInput.value);
-      drawCanvasText(ctx,'二〇二七年　新春祈願',w*.5,h*.43,w*.75,44,50,'900','#86402c',1);
-      drawCanvasText(ctx,safe,w*.5,h*.55,w*.70,66,90,'800','#693024',4);
-      drawCanvasText(ctx,'水素サロン heal',w*.5,h*.83,w*.75,38,48,'700','#78442c',1);
+    if(isOm && !current)return;
+    if(!isOm)updateEma(emaInput.value);
+    const spec=artworkSpecs[type];
+    ctx.save();
+    ctx.scale(cv.width/spec.width,cv.height/spec.height);
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    for(const item of layoutArtwork(type)){
+      ctx.fillStyle=item.color;
+      ctx.font=item.weight+' '+item.size+'px '+artworkFont;
+      item.lines.forEach((line,i)=>ctx.fillText(line,item.left+item.width/2,item.top+(i+.5)*item.lineHeight));
     }
+    ctx.restore();
     const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/png'));
     if(!blob)throw new Error('画像を書き出せませんでした。');
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
@@ -777,7 +819,7 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
   const emaStatus=document.getElementById('ema-status');
   function updateEma(text){
     const safe=(text && text.trim()) ? text.trim() : '笑顔で穏やかな一年になりますように';
-    emaText.textContent=safe; return safe;
+    emaWish=safe; refreshArtwork('ema'); return safe;
   }
   document.getElementById('make-ema').addEventListener('click',()=>{
     const txt=updateEma(emaInput.value);
