@@ -5,6 +5,39 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<script>
+/* 新しい表示・再読込・履歴からの復帰時は、常にページ先頭を表示する */
+(function(){
+  'use strict';
+  function manualRestoration(){
+    try{
+      if('scrollRestoration' in window.history) window.history.scrollRestoration='manual';
+    }catch(e){}
+  }
+  function resetToTop(){
+    manualRestoration();
+    // Remove only the initial section fragment; preserve all query parameters (including omikuji).
+    if(window.location.hash){
+      try{
+        window.history.replaceState(window.history.state,'',window.location.href.split('#')[0]);
+      }catch(e){}
+    }
+    // Override smooth scrolling for the initial position only.
+    const root=document.documentElement;
+    const previous=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto';
+    window.scrollTo(0,0);
+    root.style.scrollBehavior=previous;
+  }
+  manualRestoration();
+  resetToTop();
+  window.addEventListener('pageshow',function(){
+    resetToTop();
+    // Some mobile browsers apply the saved position after pageshow.
+    window.requestAnimationFrame(resetToTop);
+  });
+})();
+</script>
 <meta content="#5a0912" name="theme-color"/>
 <title>2027 新年のご挨拶・開運おみくじ | 水素サロン heal</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
