@@ -865,7 +865,7 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
 
 })();
 </script>
-<video id="newyear-video" src="line_oa_chat_261230_135951.mp4" preload="auto" playsinline webkit-playsinline aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none"></video>
+<video id="newyear-video" src="line_oa_chat_261230_135951.mp4?v=23-start5" preload="auto" playsinline webkit-playsinline aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none"></video>
 <div id="newyear-sound-prompt" class="newyear-sound-overlay" role="dialog" aria-modal="true" aria-labelledby="newyear-sound-title" aria-describedby="newyear-sound-desc">
   <div class="newyear-sound-dialog">
     <div class="newyear-sound-mark" aria-hidden="true">♬</div>
@@ -887,14 +887,18 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
   const no=document.getElementById('newyear-sound-no');
   const toggle=document.getElementById('newyear-audio-toggle');
   if(!video||!prompt||!yes||!no||!toggle)return;
+  // The MP4 itself starts at 5 seconds in the original recording.
+  // This avoids mobile browsers playing the original first 5 seconds before seeking.
   const START_AT=5;
+  const SOURCE_OFFSET=5;
+  const PLAY_FROM=START_AT-SOURCE_OFFSET;
   let active=false;
   video.pause();
   function seekStart(){
-    try { video.currentTime=START_AT; } catch(e) { /* seek after metadata loads */ }
+    try { video.currentTime=PLAY_FROM; } catch(e) { /* seek after metadata loads */ }
   }
   video.addEventListener('loadedmetadata',function(){
-    if(video.currentTime<START_AT)seekStart();
+    if(!active)seekStart();
   });
   function updateButton(){
     toggle.textContent=active?'♪ BGM ON':'♪ BGM OFF';
@@ -928,7 +932,7 @@ body{color:var(--ink);background:radial-gradient(circle at 8% 12%,rgba(255,222,1
   yes.addEventListener('click',function(){play();closePrompt();});
   no.addEventListener('click',function(){stop();closePrompt();});
   toggle.addEventListener('click',function(){ if(active)stop();else play(); });
-  // Loop the music from second 1, rather than replaying the first second.
+  // Loop from the beginning of the trimmed MP4 (original second 5).
   video.addEventListener('ended',function(){if(active){seekStart();const p=video.play();if(p&&p.catch)p.catch(function(){active=false;updateButton();});}});
   document.body.style.overflow='hidden';
   yes.focus();
